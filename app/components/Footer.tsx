@@ -13,6 +13,8 @@ export function Footer() {
           Trusted reptile care, built from rescue experience.
         </p>
 
+        <Link href="/sponsors" className="text-green-400 transition hover:text-green-300">Sponsor ScalesWiki</Link>
+
         <Link
           href="/veterinary-review"
           className="text-green-400 transition hover:text-green-300"
