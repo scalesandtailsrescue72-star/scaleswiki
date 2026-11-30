@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/shop",
     "/shop/ball-python-supplies",
     "/support",
+    "/sponsors",
+    "/sponsors/media-kit",
     "/veterinary-review",
     "/veterinary-review/founding-reviewers",
   ];
