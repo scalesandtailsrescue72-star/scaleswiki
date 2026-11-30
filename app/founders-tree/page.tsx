@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/app/components/Navbar";
 import { Footer } from "@/app/components/Footer";
+import { LivingFoundersTree } from "@/app/components/LivingFoundersTree";
 
 export const metadata: Metadata = {
   title: "Founders Tree",
@@ -18,7 +19,7 @@ const tiers = [
   },
   {
     icon: "🌿",
-    name: "Branch",
+    name: "Supporting Member",
     subtitle: "Grow with the Academy.",
     benefits: ["Everything in Seed", "Full Academy access when membership launches", "Complete printable library", "Founding Member badge on your profile"],
   },
@@ -26,7 +27,7 @@ const tiers = [
     icon: "🌳",
     name: "Canopy",
     subtitle: "Help shade the whole tree.",
-    benefits: ["Everything in Branch", "Annual rescue impact report", "Name in the Canopy thank-you", "Founding Member certificate"],
+    benefits: ["Everything in Supporting Member", "Annual rescue impact report", "Name in the Canopy thank-you", "Founding Member certificate"],
   },
 ];
 
@@ -46,6 +47,8 @@ export default function FoundersTreePage() {
           <a href="#what-you-fund" className="rounded-xl border border-green-600 px-8 py-4 text-lg font-semibold text-green-300 transition hover:bg-green-950/50">See what you help fund ↓</a>
         </div>
       </section>
+
+      <LivingFoundersTree />
 
       <section id="what-you-fund" className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
         <div className="grid gap-6 md:grid-cols-3">
