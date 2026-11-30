@@ -47,8 +47,8 @@ export function LivingFoundersTree() {
         <g opacity=".9">{leaves.map((l,i)=><ellipse key={i} cx={l.x} cy={l.y} rx={l.size} ry={l.size*.44} fill={l.color} transform={`rotate(${l.rot} ${l.x} ${l.y})`}/>)}</g>
         <g fill="none" stroke="#b29a73" opacity=".3" strokeWidth="2"><path d="M443 529 Q431 481 446 419 Q450 381 444 345"/><path d="M461 533 Q449 492 464 446"/><path d="M418 530 Q441 492 435 453"/><path d="M448 398 Q351 320 266 300 Q172 269 103 191"/></g>
       </svg>
-      <div className="absolute left-[8%] top-[48%] z-10 max-w-[58%] sm:left-[12%]" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)}>
-        <button type="button" aria-expanded={open} aria-controls="arrowhead-profile" onFocus={()=>setHovered(true)} onClick={()=>setPinned(v=>!v)} onKeyDown={e=>{if(e.key==="Escape"){setPinned(false);setHovered(false);}}} className="rounded-lg border border-amber-300/70 bg-[#102017]/95 px-3 py-2 text-left text-xs font-semibold text-amber-100 shadow-lg focus-visible:outline-2 focus-visible:outline-green-300 sm:text-base">Arrowhead Reptile Rescue</button>
+      <div className="absolute left-[8%] top-[48%] z-10 max-w-[58%] sm:left-[12%]" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>{}}>
+        <button type="button" aria-expanded={open} aria-controls="arrowhead-profile" onFocus={()=>setHovered(true)} onClick={()=>{if(open && pinned){setPinned(false);setHovered(false);}else{setPinned(true);}}} onKeyDown={e=>{if(e.key==="Escape"){setPinned(false);setHovered(false);}}} className="rounded-lg border border-amber-300/70 bg-[#102017]/95 px-3 py-2 text-left text-xs font-semibold text-amber-100 shadow-lg focus-visible:outline-2 focus-visible:outline-green-300 sm:text-base">Arrowhead Reptile Rescue</button>
       </div>
       <p className="absolute bottom-3 left-0 right-0 text-center text-xs font-semibold text-green-100 sm:text-sm">Scales &amp; Tails Rescue • Our roots</p>
     </div>
