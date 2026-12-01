@@ -23,8 +23,8 @@ export async function POST(request: Request) {
 
     const body = new URLSearchParams({
       mode: "payment",
-      success_url: `${donationPage}?checkout=returned`,
-      cancel_url: donationPage,
+      success_url: `${donationPage}?checkout=returned&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${donationPage}?checkout=canceled`,
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "usd",
       "line_items[0][price_data][unit_amount]": String(cents),
