@@ -28,5 +28,12 @@
       "bucket_name": "scaleswiki-guides",
       "binding": "scaleswiki_guides"
     }
+  ],
+  "d1_databases": [
+    {
+      "binding": "NEWSLETTER_DB",
+      "database_name": "scaleswiki-newsletter",
+      "database_id": "bd4564a3-2db0-47a6-b0ea-96048681d3f7"
+    }
   ]
 }
