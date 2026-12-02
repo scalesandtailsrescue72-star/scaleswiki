@@ -90,7 +90,8 @@ export async function GET(request: Request) {
 
     if (
       session?.status !== "complete" ||
-      session?.payment_status !== "paid" ||
+      (session?.payment_status !== "paid" &&
+        !(session?.payment_status === "no_payment_required" && session?.amount_total === 0)) ||
       session?.mode !== "payment"
     ) {
       console.warn("[GuideDownload] Session is not a completed paid checkout", {
