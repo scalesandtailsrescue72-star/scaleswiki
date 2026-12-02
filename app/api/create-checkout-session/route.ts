@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 const STRIPE_API_URL = "https://api.stripe.com/v1/checkout/sessions";
 const STRIPE_PRICE_ID = "price_1U57UCAC7CAaOpm0V7eHznN7";
 const DEFAULT_SITE_URL =
-  "https://scaleswiki.scalesandtailsrescue72.workers.dev";
+  "https://scaleswiki.org";
 
 export async function POST() {
   const startedAt = Date.now();
@@ -24,6 +24,7 @@ export async function POST() {
 
     const body = new URLSearchParams();
     body.set("mode", "payment");
+    body.set("allow_promotion_codes", "true");
     body.set("line_items[0][price]", STRIPE_PRICE_ID);
     body.set("line_items[0][quantity]", "1");
     body.set("success_url", `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`);
