@@ -52,8 +52,13 @@ export function GuideDownloadCard() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-400">Complete edition</p>
             <h3 className="mt-2 text-xl font-bold">Ball Python 101: Complete Care Guide</h3>
             <p className="mt-3 text-sm leading-6 text-gray-300">The expanded reference with enclosure design, biosecurity, thermal and humidity strategy, lighting, feeding, enrichment, health monitoring, common mistakes, setup checklist, and keeper worksheets.</p>
+            <div className="mt-5 rounded-lg border border-green-500/30 bg-green-500/10 p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-green-300">Founding customer offer</p>
+              <p className="mt-2 text-2xl font-bold text-white">$9.99 <span className="text-sm font-normal text-gray-400 line-through">$14.99</span></p>
+              <p className="mt-2 text-sm text-gray-300">Enter <strong className="text-green-300">FOUNDING5</strong> in Stripe checkout to save $5. Limited to 25 redemptions, while available.</p>
+            </div>
             <button type="button" onClick={handlePurchase} disabled={loading} className="mt-6 min-h-11 rounded-lg bg-green-600 px-5 py-3 font-semibold text-white transition hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300 disabled:cursor-not-allowed disabled:opacity-60">
-              {loading ? "Connecting to Stripe..." : "Purchase complete guide - $14.99"}
+              {loading ? "Connecting to Stripe..." : "Get the complete guide"}
             </button>
           </article>
         </div>
