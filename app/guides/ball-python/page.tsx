@@ -16,6 +16,7 @@ const chapters = [
   { title: "Introduction", href: "/guides/ball-python/introduction" },
   { title: "Natural History", href: "/guides/ball-python/natural-history" },
   { title: "Is a Ball Python Right for You?", href: "/guides/ball-python/is-a-ball-python-right-for-you" },
+  { title: "Preparing Before You Buy", href: "/guides/ball-python/preparing-before-you-buy" },
 ];
 
 const resources = [

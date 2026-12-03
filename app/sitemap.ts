@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/guides/ball-python/introduction",
     "/guides/ball-python/natural-history",
     "/guides/ball-python/is-a-ball-python-right-for-you",
+    "/guides/ball-python/preparing-before-you-buy",
     "/academy",
     "/community",
     "/community/rescue-partners",
