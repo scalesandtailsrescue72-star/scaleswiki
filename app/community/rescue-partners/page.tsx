@@ -8,12 +8,14 @@ import { Footer } from "@/app/components/Footer";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Founding Rescue Partners",
+  title: "Rescue Education Partner Program",
   description: "Join ScalesWiki free as a Founding Rescue Partner and help shape practical reptile education for adopters, keepers, and rescue communities.",
   alternates: { canonical: "/community/rescue-partners" },
 };
 
 const benefits = [
+  ["Free adopter resources", "Share our free species resources and practical care articles with adopters. Help us develop printable starter packs."],
+  ["Optional partner recognition", "Request a public directory profile with your permission. No payment or endorsement is required."],
   ["Shape adopter resources", "Tell us which care sheets, checklists, and lessons would make the greatest difference after adoption."],
   ["Vote on what comes next", "Help prioritize upcoming species guides and practical Academy resources."],
   ["Learn and test for free", "Explore ScalesWiki, track Academy progress, and give honest feedback from a rescue perspective."],
@@ -23,7 +25,7 @@ const benefits = [
 const expectations = [
   "Create one free ScalesWiki community account for your organization or representative.",
   "Explore the current resources when your schedule allows.",
-  "Share practical feedback about what reptile adopters need most.",
+  "Share practical feedback if you wish; feedback and promotion are optional.",
   "Choose separately whether you want to participate in any future public Spotlight.",
 ];
 
@@ -73,10 +75,10 @@ export default async function RescuePartnersPage() {
 
       <section className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
         <div className="max-w-4xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-green-400">Founding Rescue Partners</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-green-400">Rescue Education Partner Program</p>
           <h1 className="mt-5 text-5xl font-bold tracking-tight sm:text-6xl">Help us build better education for reptile adopters.</h1>
           <p className="mt-7 max-w-3xl text-lg leading-8 text-gray-300 sm:text-xl">
-            ScalesWiki is inviting a small group of reptile rescues and sanctuaries to help shape practical, evidence-informed resources around the needs they see every day.
+            Our free nationwide program helps reptile rescues and sanctuaries share accessible, evidence-informed education with adopters. Together we can support responsible ownership and help prevent avoidable surrenders.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Link href="/auth/register?role=rescue" className="rounded-xl bg-green-600 px-8 py-4 text-center text-lg font-semibold transition hover:bg-green-500">
@@ -111,6 +113,17 @@ export default async function RescuePartnersPage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-6 py-12 lg:px-8">
+        <h2 className="text-3xl font-bold">Free resources for adopters</h2>
+        <p className="mt-4 text-gray-300">Start with our existing educational library. Additional printable adopter packs are in development. These resources do not replace veterinary care.</p>
+        <div className="mt-6 flex flex-wrap gap-4">
+          <Link href="/species/ball-python" className="rounded-xl border border-green-600 px-5 py-3 text-green-300">Ball python resources</Link>
+          <Link href="/articles" className="rounded-xl border border-green-600 px-5 py-3 text-green-300">Care articles</Link>
+          <Link href="/founders-tree" className="rounded-xl border border-green-600 px-5 py-3 text-green-300">Founders Tree</Link>
+        </div>
+        <p className="mt-5 text-sm text-gray-400">Our founding cohort goal is ten rescue organizations. Existing Founders Tree recognition is separate from enrollment in this program.</p>
       </section>
 
       {publishedPartners.length > 0 && (
