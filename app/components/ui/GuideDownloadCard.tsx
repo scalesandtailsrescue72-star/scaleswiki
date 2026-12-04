@@ -34,7 +34,7 @@ export function GuideDownloadCard() {
   }
 
   return (
-    <section className="mx-auto my-12 max-w-5xl px-6 sm:px-0" aria-labelledby="guide-downloads-heading">
+    <section className="mx-auto my-12 max-w-5xl px-6 sm:px-0" id="guide-downloads" aria-labelledby="guide-downloads-heading">
       <div className="rounded-2xl border border-green-900 bg-[#102017] p-6 sm:p-8">
         <p className="text-sm uppercase tracking-[0.3em] text-green-400">ScalesWiki Resources</p>
         <h2 id="guide-downloads-heading" className="mt-4 text-3xl font-bold text-green-300">Choose your Ball Python guide</h2>
@@ -52,6 +52,7 @@ export function GuideDownloadCard() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-400">Complete edition</p>
             <h3 className="mt-2 text-xl font-bold">Ball Python 101: Complete Care Guide</h3>
             <p className="mt-3 text-sm leading-6 text-gray-300">The expanded reference with enclosure design, biosecurity, thermal and humidity strategy, lighting, feeding, enrichment, health monitoring, common mistakes, setup checklist, and keeper worksheets.</p>
+            <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-gray-300"><li>Printable reference for offline use</li><li>Habitat setup checklist</li><li>Keeper worksheets and health-monitoring guidance</li></ul>
             <div className="mt-5 rounded-lg border border-green-500/30 bg-green-500/10 p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-green-300">Founding customer offer</p>
               <p className="mt-2 text-2xl font-bold text-white">$9.99 <span className="text-sm font-normal text-gray-400 line-through">$14.99</span></p>
@@ -63,7 +64,7 @@ export function GuideDownloadCard() {
           </article>
         </div>
 
-        <p className="mt-5 text-xs leading-5 text-gray-400">Both editions are educational resources and do not diagnose or treat illness. Health concerns should be evaluated by a qualified reptile veterinarian.</p>
+        <p className="mt-5 text-xs leading-5 text-gray-400">Basic care information remains free on ScalesWiki. Purchases help support our educational mission. <a href="/veterinary-review" className="underline">See our veterinary review process.</a> Both editions are educational resources and do not diagnose or treat illness. Health concerns should be evaluated by a qualified reptile veterinarian.</p>
 
         {error && <div role="alert" className="mt-5 rounded-lg border border-red-800 bg-red-950/40 p-4"><p className="font-semibold text-red-400">Checkout could not be started</p><p className="mt-1 text-sm text-red-300">{error}</p><button type="button" onClick={handlePurchase} className="mt-3 rounded-md bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-600">Try Again</button></div>}
       </div>
