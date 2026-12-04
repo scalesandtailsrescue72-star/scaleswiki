@@ -20,17 +20,18 @@ export default function ShopPage() {
           <p className="mt-4 max-w-2xl text-lg text-gray-300">Browse care guides, free downloads, equipment checklists, and species-focused resources designed for responsible reptile care.</p>
         </div>
 
+        <GuideDownloadCard />
+
         <div className="mb-10 rounded-2xl border border-green-500/30 bg-green-500/10 p-6 sm:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-green-300">Featured now</p>
           <h2 className="mt-2 text-2xl font-bold">Ball Python resource collection</h2>
           <p className="mt-3 max-w-3xl text-gray-300">Start with the complete care reference, download the free quick-start guide, or build your habitat using the ScalesWiki supplies checklist.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link href="/species/ball-python" className="rounded-xl bg-green-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-green-700">Ball Python care guide</Link>
+            <Link href="#guide-downloads" className="rounded-xl bg-green-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-green-700">Compare guide editions</Link>
             <Link href="/shop/ball-python-supplies" className="rounded-xl border border-green-400/40 px-5 py-3 text-center font-semibold text-green-200 transition hover:bg-green-900/30">Supplies & shopping list</Link>
           </div>
         </div>
 
-        <GuideDownloadCard />
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {categories.map((category) => {
             const content = (
