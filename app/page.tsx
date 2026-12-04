@@ -1,3 +1,4 @@
+import { GuideOffer } from "@/app/components/GuideOffer";
 import type { Metadata } from "next";
 import { Academy } from "@/app/components/Academy";
 import { GuideCards } from "@/app/components/GuideCards";
@@ -24,6 +25,7 @@ export default function Home() {
       <TrustBar />
       <SpeciesGrid />
       <GuideCards />
+      <div className="px-6"><GuideOffer source="home" /></div>
       <Academy />
 <FoundersTreePreview />
 <SupportMission />

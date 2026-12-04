@@ -1,3 +1,4 @@
+import { GuideOffer } from "@/app/components/GuideOffer";
 import Link from "next/link";
 import { ReactNode } from "react";
 
@@ -68,6 +69,7 @@ export default function ChapterLayout({
             <div />
           )}
         </div>
+        <GuideOffer source="chapter" />
       </section>
     </main>
   );

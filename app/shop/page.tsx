@@ -1,3 +1,4 @@
+import { GuideDownloadCard } from "@/app/components/ui/GuideDownloadCard";
 import Link from "next/link";
 
 const categories = [
@@ -29,6 +30,7 @@ export default function ShopPage() {
           </div>
         </div>
 
+        <GuideDownloadCard />
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {categories.map((category) => {
             const content = (
