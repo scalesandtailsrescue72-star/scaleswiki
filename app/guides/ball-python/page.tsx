@@ -17,6 +17,10 @@ const chapters = [
   { title: "Natural History", href: "/guides/ball-python/natural-history" },
   { title: "Is a Ball Python Right for You?", href: "/guides/ball-python/is-a-ball-python-right-for-you" },
   { title: "Preparing Before You Buy", href: "/guides/ball-python/preparing-before-you-buy" },
+  { title: "Selecting a Healthy Ball Python", href: "/guides/ball-python/selecting-a-healthy-ball-python" },
+  { title: "Quarantine and Biosecurity", href: "/guides/ball-python/quarantine-biosecurity" },
+  { title: "Enclosure Design", href: "/guides/ball-python/enclosure-design" },
+  { title: "Heating & Temperature", href: "/guides/ball-python/heating-temperature" },
 ];
 
 const resources = [
