@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ChapterLayout from "@/app/components/ChapterLayout";
 export const metadata: Metadata = { title: "Preparing Before You Buy a Ball Python", description: "Prepare your enclosure, budget, veterinary care and household before bringing a ball python home.", alternates: { canonical: "/guides/ball-python/preparing-before-you-buy" } };
-export default function PreparingBeforeYouBuyPage() { return (<ChapterLayout chapter="Chapter 4" title="Preparing Before You Buy" readingTime="7 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/is-a-ball-python-right-for-you">
+export default function PreparingBeforeYouBuyPage() { return (<ChapterLayout chapter="Chapter 4" title="Preparing Before You Buy" readingTime="7 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/is-a-ball-python-right-for-you" nextHref="/guides/ball-python/selecting-a-healthy-ball-python">
 <section className=""><h2 className="text-3xl font-bold">Preparation Comes Before Purchase</h2>
 <p className="mt-4 text-lg leading-8 text-gray-300">One of the most common mistakes new reptile keepers make is purchasing the animal before they are fully prepared to care for it.</p>
 <p className="mt-4 text-lg leading-8 text-gray-300">Responsible Ball Python ownership begins <strong>before the snake ever comes home</strong>. Your enclosure should be completely assembled, tested, and operating correctly before introducing your new animal.</p>
