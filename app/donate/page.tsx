@@ -1,3 +1,5 @@
+import { RevenueEvent } from "../components/RevenueEvent";
+import { verifyRevenue } from "../lib/verifyRevenue";
 import type { Metadata } from "next";
 import { Footer } from "@/app/components/Footer";
 import { Navbar } from "@/app/components/Navbar";
@@ -53,8 +55,10 @@ export default async function DonatePage({
   const { checkout, session_id } = await searchParams;
   const status = checkout === "returned" ? await getDonationStatus(session_id) : null;
 
+  const revenue = status === "paid" ? await verifyRevenue(session_id, "donation") : null;
   return (
     <main className="min-h-screen bg-[#08120D] text-white">
+      <RevenueEvent revenue={revenue} />
       <Navbar />
       <section className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">

@@ -1,3 +1,6 @@
+import { RevenueEvent } from "../components/RevenueEvent";
+import { verifyRevenue } from "../lib/verifyRevenue";
+
 export default async function SuccessPage({
   searchParams,
 }: {
@@ -6,8 +9,10 @@ export default async function SuccessPage({
   const { session_id: sessionId } = await searchParams;
   const hasSession = Boolean(sessionId && /^cs_[A-Za-z0-9_]+$/.test(sessionId));
 
+  const revenue = hasSession ? await verifyRevenue(sessionId, "purchase") : null;
   return (
     <main className="min-h-screen bg-[#0B1411] px-6 py-20 text-white">
+      <RevenueEvent revenue={revenue} />
       <div className="mx-auto max-w-2xl text-center">
         <div className="mb-6 text-6xl">↓</div>
         <h1 className="text-4xl font-bold text-green-300">Guide order verification</h1>

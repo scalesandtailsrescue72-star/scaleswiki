@@ -1,4 +1,4 @@
-export function trackEngagement(event: "free_guide_click" | "newsletter_signup" | "academy_first_lesson_view", params: Record<string, string> = {}) {
+export function trackEngagement(event: "free_guide_click" | "newsletter_signup" | "academy_first_lesson_view" | "begin_checkout", params: Record<string, unknown> = {}) {
   try {
     if (localStorage.getItem("scaleswiki-analytics-consent") !== "yes") return;
     const w = window as unknown as Record<string, unknown>;

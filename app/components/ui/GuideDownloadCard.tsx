@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEngagement } from "../../lib/analytics";
 
 export function GuideDownloadCard() {
   const [loading, setLoading] = useState(false);
@@ -23,6 +24,7 @@ export function GuideDownloadCard() {
       const data = (await response.json()) as { url?: string; error?: string };
       if (!response.ok) throw new Error(data.error || `Checkout could not be created. Server returned ${response.status}.`);
       if (!data.url) throw new Error("Stripe did not return a checkout URL.");
+      trackEngagement("begin_checkout", { currency: "USD", items: [{ item_id: "ball_python_101", item_name: "Ball Python 101", quantity: 1 }] });
       window.location.assign(data.url);
     } catch (err) {
       clearTimeout(timeout);
