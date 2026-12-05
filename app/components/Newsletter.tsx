@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackEngagement } from "../lib/analytics";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
@@ -28,6 +29,7 @@ export function Newsletter() {
         throw new Error(data?.error || "Newsletter signup failed.");
       }
 
+      if (data?.ok === true && data?.alreadySubscribed === false) trackEngagement("newsletter_signup");
       setStatus("success");
       setMessage(data?.alreadySubscribed ? "You're already on the list." : "You're on the list. Welcome to ScalesWiki.");
       setEmail("");

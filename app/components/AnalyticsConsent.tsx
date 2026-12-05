@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { trackEngagement } from "../lib/analytics";
 
 const ID = "G-C11FXEXTX9";
 const KEY = "scaleswiki-analytics-consent";
 
 export function AnalyticsConsent() {
+  const pathname = usePathname();
   const [choice, setChoice] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
@@ -19,7 +22,10 @@ export function AnalyticsConsent() {
     if (choice !== "yes") return;
     const w = window as unknown as Record<string, unknown>;
     w["ga-disable-" + ID] = false;
-    if (document.getElementById("scaleswiki-ga")) return;
+    if (document.getElementById("scaleswiki-ga")) {
+      if (typeof w.gtag === "function") w.gtag("consent", "update", { analytics_storage: "granted" });
+      return;
+    }
     const queue = (w.dataLayer ||= []) as unknown[];
     function gtag(..._args: unknown[]) { queue.push(arguments); }
     w.gtag = gtag;
@@ -32,6 +38,29 @@ export function AnalyticsConsent() {
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
     document.head.appendChild(script);
   }, [choice]);
+
+  useEffect(() => {
+    if (choice !== "yes") return;
+    function onClick(event: MouseEvent) {
+      const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      const url = new URL(anchor.href);
+      if (url.origin !== location.origin) return;
+      const resource = url.pathname === "/api/download-free-guide" ? "ball_python_quick_start" : url.pathname === "/ball-python-adopter-starter-pack.pdf" ? "ball_python_adopter_pack" : null;
+      if (resource) trackEngagement("free_guide_click", { resource });
+    }
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [choice]);
+
+  useEffect(() => {
+    if (choice !== "yes" || pathname !== "/academy/ball-python/lessons/1") return;
+    try {
+      if (sessionStorage.getItem("scaleswiki-first-lesson-view")) return;
+      trackEngagement("academy_first_lesson_view", { course: "ball_python" });
+      sessionStorage.setItem("scaleswiki-first-lesson-view", "1");
+    } catch {}
+  }, [choice, pathname]);
 
   function choose(value: string) {
     try { localStorage.setItem(KEY, value); } catch {}
