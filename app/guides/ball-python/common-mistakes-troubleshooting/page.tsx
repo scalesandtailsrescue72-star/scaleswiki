@@ -1,10 +1,18 @@
-import type { Metadata } from "next";
+import { ballPythonMetadata } from "../metadata";
 import Link from "next/link";
 import ChapterLayout from "@/app/components/ChapterLayout";
 import { CommonMistakes } from "@/app/species/ball-python/components/CommonMistakes";
-export const metadata: Metadata = { title: "Common Mistakes & Troubleshooting | Ball Python Guide", description: "When a problem develops, record measured temperatures, humidity, recent meals, weight and equipment changes. Correct immediate hazards first. For nonurgent issues, change one variable at a time and record the response. Persistent appetite changes with weight loss, breathing abnormalities or repeated regurgitation require veterinary assessment.", alternates: { canonical: "/guides/ball-python/common-mistakes-troubleshooting" } };
+export const metadata = ballPythonMetadata(
+  "Ball Python Care Mistakes & Troubleshooting",
+  "Work through common ball python care problems involving enclosure setup, heat, humidity, shedding, and feeding.",
+  "common-mistakes-troubleshooting",
+);
 export default function ChapterPage() {
- return <ChapterLayout chapter="Chapter 15" title="Common Mistakes & Troubleshooting" readingTime="5 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/health-preventive-care">
+ return <ChapterLayout chapter="Chapter 15" title="Common Mistakes & Troubleshooting" readingTime="5 minutes" guideHref="/guides/ball-python"
+      relatedChapters={[
+        { href: "/guides/ball-python/heating-temperature", title: "Heating and temperature" },
+        { href: "/guides/ball-python/feeding-nutrition", title: "Feeding and prey selection" },
+      ]} previousHref="/guides/ball-python/health-preventive-care">
  <p className="text-sm text-gray-400">Educational content — independent veterinary review pending. <Link className="underline" href="/veterinary-review">Review process</Link>.</p>
  <CommonMistakes />
  <h2 className="mt-10 text-3xl font-bold">Practical keeper takeaways</h2>

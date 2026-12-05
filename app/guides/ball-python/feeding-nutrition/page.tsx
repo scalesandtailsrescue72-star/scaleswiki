@@ -1,10 +1,18 @@
-import type { Metadata } from "next";
+import { ballPythonMetadata } from "../metadata";
 import Link from "next/link";
 import ChapterLayout from "@/app/components/ChapterLayout";
 import { Feeding } from "@/app/species/ball-python/components/Feeding";
-export const metadata: Metadata = { title: "Feeding & Nutrition | Ball Python Guide", description: "Use appropriately sized whole prey from a reputable supplier. Thaw frozen prey safely in a refrigerator, warm it before offering with tongs, and discard uneaten prey. Feeding intervals are starting points, not quotas; track weight and body condition. Avoid live prey injuries and unnecessary handling after meals.", alternates: { canonical: "/guides/ball-python/feeding-nutrition" } };
+export const metadata = ballPythonMetadata(
+  "Ball Python Feeding Guide & Prey Selection",
+  "Learn about prey selection, feeding routines, and how to monitor body condition and troubleshoot feeding refusals.",
+  "feeding-nutrition",
+);
 export default function ChapterPage() {
- return <ChapterLayout chapter="Chapter 12" title="Feeding & Nutrition" readingTime="5 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/substrate-maintenance" nextHref="/guides/ball-python/handling-behavior">
+ return <ChapterLayout chapter="Chapter 12" title="Feeding & Nutrition" readingTime="5 minutes" guideHref="/guides/ball-python"
+      relatedChapters={[
+        { href: "/guides/ball-python/heating-temperature", title: "Heating and temperature" },
+        { href: "/guides/ball-python/common-mistakes-troubleshooting", title: "Common mistakes and troubleshooting" },
+      ]} previousHref="/guides/ball-python/substrate-maintenance" nextHref="/guides/ball-python/handling-behavior">
  <p className="text-sm text-gray-400">Educational content — independent veterinary review pending. <Link className="underline" href="/veterinary-review">Review process</Link>.</p>
  <Feeding />
  <h2 className="mt-10 text-3xl font-bold">Practical keeper takeaways</h2>

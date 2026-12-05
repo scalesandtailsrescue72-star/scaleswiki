@@ -1,8 +1,16 @@
-import type { Metadata } from "next";
+import { ballPythonMetadata } from "../metadata";
 import Link from "next/link";
 import ChapterLayout from "@/app/components/ChapterLayout";
-export const metadata: Metadata = { title: "Selecting a Healthy Ball Python | Ball Python Guide", description: "Recognize warning signs, evaluate sellers and ask informed questions before acquiring a ball python.", alternates: { canonical: "/guides/ball-python/selecting-a-healthy-ball-python" } };
-export default function ChapterPage() { return (<ChapterLayout chapter="Chapter 5" title="Selecting a Healthy Ball Python" readingTime="7 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/preparing-before-you-buy" nextHref="/guides/ball-python/quarantine-biosecurity">
+export const metadata = ballPythonMetadata(
+  "How to Choose a Healthy Ball Python",
+  "Learn what to observe when choosing a ball python, what to ask about its care history, and how to prepare for arrival.",
+  "selecting-a-healthy-ball-python",
+);
+export default function ChapterPage() { return (<ChapterLayout chapter="Chapter 5" title="Selecting a Healthy Ball Python" readingTime="7 minutes" guideHref="/guides/ball-python"
+      relatedChapters={[
+        { href: "/guides/ball-python/quarantine-biosecurity", title: "Quarantine and biosecurity" },
+        { href: "/guides/ball-python/health-preventive-care", title: "Health and preventive care" },
+      ]} previousHref="/guides/ball-python/preparing-before-you-buy" nextHref="/guides/ball-python/quarantine-biosecurity">
 <p className="text-sm text-gray-400">Educational content — veterinary review not confirmed. <Link className="underline" href="/veterinary-review">Review process</Link>.</p>
 <h2 className="mt-10 text-3xl font-bold">Choosing the Right Animal</h2>
 <p className="mt-4 text-lg leading-8 text-gray-300">Selecting a healthy Ball Python is one of the most important decisions a new keeper will make.</p>

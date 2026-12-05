@@ -1,33 +1,27 @@
-import type { Metadata } from "next";
+import { ballPythonMetadata } from "./metadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Ball Python Guide Chapters",
-  description: "Read the chapter-by-chapter ScalesWiki Ball Python guide and access the complete care reference, Academy course, and setup resources.",
-  alternates: { canonical: "/guides/ball-python" },
-  openGraph: {
-    title: "Ball Python Guide Chapters | ScalesWiki",
-    description: "A chapter-by-chapter Ball Python guide with links to ScalesWiki's complete husbandry reference and Academy course.",
-    url: "/guides/ball-python",
-  },
-};
+export const metadata = ballPythonMetadata(
+  "Ball Python Care Guide for Beginners",
+  "Read 15 free ball python care chapters on setup, temperature, humidity, feeding, and health. Download the Quick-Start PDF or take the free Academy course.",
+);
 
 const chapters = [
-  { title: "Introduction", href: "/guides/ball-python/introduction" },
-  { title: "Natural History", href: "/guides/ball-python/natural-history" },
-  { title: "Is a Ball Python Right for You?", href: "/guides/ball-python/is-a-ball-python-right-for-you" },
-  { title: "Preparing Before You Buy", href: "/guides/ball-python/preparing-before-you-buy" },
-  { title: "Selecting a Healthy Ball Python", href: "/guides/ball-python/selecting-a-healthy-ball-python" },
-  { title: "Quarantine and Biosecurity", href: "/guides/ball-python/quarantine-biosecurity" },
-  { title: "Enclosure Design", href: "/guides/ball-python/enclosure-design" },
-  { title: "Heating & Temperature", href: "/guides/ball-python/heating-temperature" },
-  { title: "Humidity & Hydration", href: "/guides/ball-python/humidity-hydration" },
-  { title: "Lighting & UVB", href: "/guides/ball-python/lighting-uvb" },
-  { title: "Substrate & Enclosure Maintenance", href: "/guides/ball-python/substrate-maintenance" },
-  { title: "Feeding & Nutrition", href: "/guides/ball-python/feeding-nutrition" },
-  { title: "Handling & Behavior", href: "/guides/ball-python/handling-behavior" },
-  { title: "Health & Preventive Care", href: "/guides/ball-python/health-preventive-care" },
-  { title: "Common Mistakes & Troubleshooting", href: "/guides/ball-python/common-mistakes-troubleshooting" },
+  { title: "Ball python care for beginners", href: "/guides/ball-python/introduction" },
+  { title: "Ball python natural history", href: "/guides/ball-python/natural-history" },
+  { title: "Is a ball python right for you?", href: "/guides/ball-python/is-a-ball-python-right-for-you" },
+  { title: "Before-you-buy setup checklist", href: "/guides/ball-python/preparing-before-you-buy" },
+  { title: "Choosing a healthy ball python", href: "/guides/ball-python/selecting-a-healthy-ball-python" },
+  { title: "Quarantine and biosecurity", href: "/guides/ball-python/quarantine-biosecurity" },
+  { title: "Enclosure setup and design", href: "/guides/ball-python/enclosure-design" },
+  { title: "Heating and temperature", href: "/guides/ball-python/heating-temperature" },
+  { title: "Humidity and hydration", href: "/guides/ball-python/humidity-hydration" },
+  { title: "Lighting and UVB", href: "/guides/ball-python/lighting-uvb" },
+  { title: "Substrate and enclosure cleaning", href: "/guides/ball-python/substrate-maintenance" },
+  { title: "Feeding and prey selection", href: "/guides/ball-python/feeding-nutrition" },
+  { title: "Handling and behavior", href: "/guides/ball-python/handling-behavior" },
+  { title: "Health and preventive care", href: "/guides/ball-python/health-preventive-care" },
+  { title: "Common mistakes and troubleshooting", href: "/guides/ball-python/common-mistakes-troubleshooting" },
 ];
 
 const resources = [
@@ -44,7 +38,7 @@ const resources = [
     cta: "View supplies →",
   },
   {
-    title: "Ball Python 101 Academy",
+    title: "Free Ball Python 101 Academy",
     description: "Learn step by step with structured lessons, quizzes, progress tracking, a final exam, and a ScalesWiki certificate.",
     href: "/academy/ball-python",
     cta: "Enter Academy →",
@@ -64,7 +58,7 @@ export default function BallPythonGuidePage() {
         <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#2ECC71]">Ball Python Resource Center</p>
         <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Ball Python Care Guide</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-[#B4B9B6]">
-          Start with the published chapters below, then use the complete care reference, Academy course, setup checklist, and downloadable guides to go deeper.
+          Read 15 free chapters on ball python care, from deciding whether to keep one to setting up an enclosure, feeding, and monitoring health.
         </p>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -112,7 +106,7 @@ export default function BallPythonGuidePage() {
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href="/species/ball-python" className="rounded-xl bg-green-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-green-700">Open complete reference</Link>
-            <Link href="/shop/ball-python-supplies" className="rounded-xl border border-green-500/40 px-5 py-3 text-center font-semibold text-green-300 transition hover:bg-green-900/30">View setup & supplies</Link>
+            <Link href="/species/ball-python#guide-downloads" className="rounded-xl border border-green-500/40 px-5 py-3 text-center font-semibold text-green-300 transition hover:bg-green-900/30">Explore the Ball Python 101 PDF</Link>
           </div>
         </section>
       </section>

@@ -1,11 +1,19 @@
-import type { Metadata } from "next";
+import { ballPythonMetadata } from "../metadata";
 import Link from "next/link";
 import ChapterLayout from "@/app/components/ChapterLayout";
 import { Humidity } from "@/app/species/ball-python/components/Humidity";
 import { Water } from "@/app/species/ball-python/components/Water";
-export const metadata: Metadata = { title: "Humidity & Hydration | Ball Python Guide", description: "Record humidity at snake level on both ends of the enclosure. Check the substrate surface and ventilation before adding water. Keep drinking water available and clean. Never peel retained eye caps; seek veterinary advice for persistent shedding problems.", alternates: { canonical: "/guides/ball-python/humidity-hydration" } };
+export const metadata = ballPythonMetadata(
+  "Ball Python Humidity & Hydration Guide",
+  "Learn how to monitor humidity, provide fresh water, and manage moisture and ventilation in a ball python enclosure.",
+  "humidity-hydration",
+);
 export default function ChapterPage() {
- return <ChapterLayout chapter="Chapter 9" title="Humidity & Hydration" readingTime="5 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/heating-temperature" nextHref="/guides/ball-python/lighting-uvb">
+ return <ChapterLayout chapter="Chapter 9" title="Humidity & Hydration" readingTime="5 minutes" guideHref="/guides/ball-python"
+      relatedChapters={[
+        { href: "/guides/ball-python/heating-temperature", title: "Heating and temperature" },
+        { href: "/guides/ball-python/substrate-maintenance", title: "Substrate and enclosure cleaning" },
+      ]} previousHref="/guides/ball-python/heating-temperature" nextHref="/guides/ball-python/lighting-uvb">
  <p className="text-sm text-gray-400">Educational content — independent veterinary review pending. <Link className="underline" href="/veterinary-review">Review process</Link>.</p>
  <Humidity />
 <Water />

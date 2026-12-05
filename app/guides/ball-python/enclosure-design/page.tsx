@@ -1,8 +1,16 @@
-import type { Metadata } from "next";
+import { ballPythonMetadata } from "../metadata";
 import Link from "next/link";
 import ChapterLayout from "@/app/components/ChapterLayout";
-export const metadata: Metadata = { title: "Enclosure Design | Ball Python Guide", description: "Plan a secure, furnished ball python enclosure with appropriate ventilation and thermal gradient.", alternates: { canonical: "/guides/ball-python/enclosure-design" } };
-export default function ChapterPage() { return (<ChapterLayout chapter="Chapter 7" title="Enclosure Design" readingTime="7 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/quarantine-biosecurity" nextHref="/guides/ball-python/heating-temperature">
+export const metadata = ballPythonMetadata(
+  "Ball Python Enclosure Setup & Design",
+  "Plan a ball python enclosure with room to move, secure hides, cover, and the equipment you need to manage heat and humidity.",
+  "enclosure-design",
+);
+export default function ChapterPage() { return (<ChapterLayout chapter="Chapter 7" title="Enclosure Design" readingTime="7 minutes" guideHref="/guides/ball-python"
+      relatedChapters={[
+        { href: "/guides/ball-python/heating-temperature", title: "Heating and temperature" },
+        { href: "/guides/ball-python/humidity-hydration", title: "Humidity and hydration" },
+      ]} previousHref="/guides/ball-python/quarantine-biosecurity" nextHref="/guides/ball-python/heating-temperature">
 <p className="text-sm text-gray-400">Educational content — veterinary review not confirmed. <Link className="underline" href="/veterinary-review">Review process</Link>.</p>
 <h2 className="mt-10 text-3xl font-bold">Why the Enclosure Matters</h2>
 <p className="mt-4 text-lg leading-8 text-gray-300">The enclosure is the foundation of successful Ball Python husbandry.</p>
