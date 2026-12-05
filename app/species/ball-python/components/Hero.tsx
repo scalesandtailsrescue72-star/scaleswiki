@@ -10,6 +10,7 @@ export function Hero() {
         alt="Ball Python resting on a branch"
         fill
         priority
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover object-center"
       />
