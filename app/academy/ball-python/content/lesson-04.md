@@ -136,14 +136,11 @@ A few extra days spent preparing can prevent months—or even years—of avoidab
 - Budget for long-term care.
 - Preparation is one of the most important parts of responsible ownership.
 
----
 
-# Knowledge Check
+## Guide takeaways
 
-You've learned how proper preparation sets both you and your Ball Python up for success.
+Assemble and test the enclosure before arrival. Monitor heat and humidity and verify heating for at least 48 hours. Budget for supplies, food, routine veterinary care and emergencies. Keep veterinary contact details handy and plan household responsibilities.
 
-Complete the Knowledge Check below before moving on to the next lesson.
+## Assigned reading
 
-Remember:
-
-> **A well-prepared keeper creates a healthy environment before the animal ever arrives.**
+Read [Preparing Before You Buy](/guides/ball-python/preparing-before-you-buy) before taking the knowledge check.

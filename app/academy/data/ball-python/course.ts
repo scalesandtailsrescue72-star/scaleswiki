@@ -1,6 +1,5 @@
 ﻿import type { Course } from "@/app/academy/types/course";
-import { ballPythonLessons } from "./lessons";
-import { ballPythonFinalExam } from "./finalExam";
+import { ballPythonFinalExam, ballPythonLessons } from "./lessons";
 
 export const ballPythonCourse: Course = {
   slug: "ball-python",
@@ -49,9 +48,7 @@ export const ballPythonCourse: Course = {
     "Education creates confident reptile keepers.",
   ],
 
-  // This will become the certification exam.
   quizQuestions: ballPythonFinalExam,
 
-  // Imported from lessons.ts
   lessons: ballPythonLessons,
 };

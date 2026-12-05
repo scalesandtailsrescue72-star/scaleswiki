@@ -102,14 +102,11 @@ Choose a reptile because you're prepared to meet its needs for its entire life.
 - Frozen/thawed rodents are the recommended diet for most captive Ball Pythons.
 - Responsible ownership begins before the snake comes home.
 
----
 
-# Knowledge Check
+## Guide takeaways
 
-You've learned what it takes to own a Ball Python responsibly.
+Consider the time, cost and space needed for decades of care. Plan for adult housing, frozen-thawed rodents, changes in your living situation, and access to routine and emergency reptile veterinary care.
 
-Complete the Knowledge Check below before moving on to the next lesson.
+## Assigned reading
 
-Remember:
-
-> **The best reptile keeper is the one who makes informed decisions before bringing an animal home.**
+Read [Is a Ball Python Right for You?](/guides/ball-python/is-a-ball-python-right-for-you) before taking the knowledge check.

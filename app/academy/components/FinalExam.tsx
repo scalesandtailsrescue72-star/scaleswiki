@@ -1,125 +1,72 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-
-import Quiz, { QuizResult } from "./Quiz";
-
+import Quiz, { type QuizResult } from "./Quiz";
 import { completeFinalExam } from "../lib/progressStore";
-import { generateFinalExam } from "../lib/generateFinalExam";
-
+import { BALL_PYTHON_PASSING_SCORE } from "../data/ball-python/assessment";
 import { supabase } from "@/app/lib/database/supabase";
 import { saveFinalExam } from "@/app/lib/services/finalExamService";
+import type { QuizQuestion } from "../types/course";
 
-import type { Course } from "../types/course";
+interface FinalExamProps {
+  courseSlug: string;
+  courseTitle: string;
+  questions: QuizQuestion[];
+}
 
-import {
-  ballPythonFinalExamBank,
-} from "../data/ball-python/exam/finalExamBank";
-
-
-type FinalExamProps = {
-  course: Course;
-};
-
-
-export default function FinalExam({
-  course,
-}: FinalExamProps) {
-
+export default function FinalExam({ courseSlug, courseTitle, questions }: FinalExamProps) {
   const router = useRouter();
-
-
-  const examQuestions = generateFinalExam(
-    ballPythonFinalExamBank,
-    50
-  );
-
+  const [pending, setPending] = useState(false);
+  const [failedSave, setFailedSave] = useState<QuizResult | null>(null);
 
   async function handleComplete(result: QuizResult) {
+    setPending(true);
+    setFailedSave(null);
 
-    console.log(
-      "========== BALL PYTHON FINAL EXAM =========="
-    );
-
-    console.table({
-      Course: course.slug,
-      Score: result.score,
-      Percentage: result.percentage,
-      Passed: result.passed,
-    });
-
-
-    // Always save local progress
-    completeFinalExam(
-      course.slug,
-      result.score,
-      result.percentage,
-      result.passed
-    );
-
-
-    // Try to save to Supabase if a user exists
     try {
+      completeFinalExam(courseSlug, result.score, result.percentage, result.passed);
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) throw error;
 
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-
-      if (user) {
-
+      if (session) {
         await saveFinalExam({
-          userId: user.id,
-          courseSlug: course.slug,
+          userId: session.user.id,
+          courseSlug,
           score: result.score,
           percentage: result.percentage,
           passed: result.passed,
         });
-
-
-        console.log(
-          "✅ Final exam saved successfully."
-        );
-
-      } else {
-
-        console.log(
-          "Guest completion. Saved locally only."
-        );
-
       }
 
-
+      if (result.passed) router.push(`/academy/${courseSlug}/certificate`);
     } catch (error) {
-
-      console.warn(
-        "Unable to save exam online. Continuing with local progress."
-      );
-
-      console.error(error);
-
+      console.error("Unable to save Academy exam", error);
+      setFailedSave(result);
+    } finally {
+      setPending(false);
     }
-
-
-    // Unlock certificate
-    if (result.passed) {
-
-      router.push(
-        `/academy/${course.slug}/certificate`
-      );
-
-    }
-
   }
 
-
   return (
-    <Quiz
-      title={`${course.title} Certification Exam`}
-      questions={examQuestions}
-      passingScore={85}
-      onComplete={handleComplete}
-    />
+    <>
+      <Quiz
+        title={`${courseTitle} Certification Exam`}
+        questions={questions}
+        passingScore={BALL_PYTHON_PASSING_SCORE}
+        onComplete={handleComplete}
+        busy={pending || !!failedSave}
+      />
+      {pending && <p role="status" className="mt-4">Saving your exam result…</p>}
+      {failedSave && (
+        <div role="alert" className="mt-4">
+          <p>We couldn’t finish saving your exam result. Retry the save to keep this attempt.</p>
+          <button type="button" className="mt-3 rounded-lg border px-4 py-2"
+            onClick={() => handleComplete(failedSave)}>
+            Retry save
+          </button>
+        </div>
+      )}
+    </>
   );
-
 }

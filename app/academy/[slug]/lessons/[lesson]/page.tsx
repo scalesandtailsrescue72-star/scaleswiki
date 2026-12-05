@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import type { LessonExtended } from "@/app/academy/types/course";
 import { LessonPage } from "@/app/academy/lib/lessonPage";
 import { loadLesson } from "@/app/academy/lib/loadLesson";
 import { getCourseBySlug } from "@/app/academy/data";
@@ -45,9 +46,8 @@ export default async function Page({ params }: LessonPageProps) {
     notFound();
   }
 
-  const lessonContent = await loadLesson(course.slug, lessonNumber);
-  const lessonContentText = (lessonContent as any).content ?? String(lessonContent);
-  const fm = (lessonContent as any).data ?? {};
+  const { content: lessonContentText, data } = await loadLesson(course.slug, lessonNumber);
+  const fm = data as Partial<LessonExtended> & { estimatedTime?: string };
 
   const mergedLesson = {
     ...currentLesson,

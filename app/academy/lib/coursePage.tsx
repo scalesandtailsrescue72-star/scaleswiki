@@ -33,7 +33,7 @@ export function CoursePage({ course }: CoursePageProps) {
             <h2 id="course-lessons-heading" className="mb-6 text-3xl font-bold">Course Lessons</h2>
             <div className="grid gap-6">
               {course.lessons.map((lesson) => (
-                <LessonCard key={lesson.number} lesson={lesson.number} title={lesson.title} description={course.lessonCardDescription} duration={lesson.duration} difficulty={lesson.difficulty} href={`/academy/${course.slug}/lessons/${lesson.number}`} />
+                <LessonCard key={lesson.number} lesson={lesson.number} title={lesson.title} description={lesson.description} duration={lesson.duration} difficulty={lesson.difficulty} href={`/academy/${course.slug}/lessons/${lesson.number}`} />
               ))}
             </div>
           </section>

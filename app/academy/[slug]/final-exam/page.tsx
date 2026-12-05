@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { getCourseBySlug } from "@/app/academy/data";
 import FinalExam from "@/app/academy/components/FinalExam";
+import { BALL_PYTHON_EXAM_QUESTION_COUNT, BALL_PYTHON_PASSING_SCORE } from "@/app/academy/data/ball-python/assessment";
 
 type FinalExamPageProps = {
   params:
@@ -17,7 +18,7 @@ export default async function FinalExamPage({
 
   const course = getCourseBySlug(resolvedParams.slug);
 
-  if (!course) {
+  if (!course || course.slug !== "ball-python") {
     notFound();
   }
 
@@ -60,16 +61,15 @@ export default async function FinalExamPage({
             <ul className="list-disc space-y-2 pl-6">
 
               <li>
-                Questions are randomly selected from the certification
-                question bank.
+                The exam contains {BALL_PYTHON_EXAM_QUESTION_COUNT} questions, two from each guide chapter.
               </li>
 
               <li>
-                Every exam is different.
+                Questions and answer choices appear in a random order on each attempt.
               </li>
 
               <li>
-                A minimum score of <strong>85%</strong> is required to earn certification.
+                A minimum score of <strong>{BALL_PYTHON_PASSING_SCORE}%</strong> is required to earn certification.
               </li>
 
               <li>
@@ -92,7 +92,7 @@ export default async function FinalExamPage({
 
         </section>
 
-        <FinalExam course={course} />
+        <FinalExam courseSlug={course.slug} courseTitle={course.title} questions={course.quizQuestions} />
 
       </div>
     </main>
