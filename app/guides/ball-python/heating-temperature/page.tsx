@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ChapterLayout from "@/app/components/ChapterLayout";
 export const metadata: Metadata = { title: "Heating & Temperature | Ball Python Guide", description: "Understand thermal gradients, thermostats, temperature monitoring and burn prevention.", alternates: { canonical: "/guides/ball-python/heating-temperature" } };
-export default function ChapterPage() { return (<ChapterLayout chapter="Chapter 8" title="Heating & Temperature" readingTime="7 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/enclosure-design" >
+export default function ChapterPage() { return (<ChapterLayout chapter="Chapter 8" title="Heating & Temperature" readingTime="7 minutes" guideHref="/guides/ball-python" previousHref="/guides/ball-python/enclosure-design" nextHref="/guides/ball-python/humidity-hydration" >
 <p className="text-sm text-gray-400">Educational content — veterinary review not confirmed. <Link className="underline" href="/veterinary-review">Review process</Link>.</p>
 <h2 className="mt-10 text-3xl font-bold">Why Heating Is Critical</h2>
 <p className="mt-4 text-lg leading-8 text-gray-300">Ball Pythons are <strong>ectothermic</strong>, meaning they rely on their environment—not their own bodies—to regulate body temperature. In the wild, they move between warmer and cooler areas throughout the day to maintain proper body function.</p>

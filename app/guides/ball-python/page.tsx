@@ -21,6 +21,13 @@ const chapters = [
   { title: "Quarantine and Biosecurity", href: "/guides/ball-python/quarantine-biosecurity" },
   { title: "Enclosure Design", href: "/guides/ball-python/enclosure-design" },
   { title: "Heating & Temperature", href: "/guides/ball-python/heating-temperature" },
+  { title: "Humidity & Hydration", href: "/guides/ball-python/humidity-hydration" },
+  { title: "Lighting & UVB", href: "/guides/ball-python/lighting-uvb" },
+  { title: "Substrate & Enclosure Maintenance", href: "/guides/ball-python/substrate-maintenance" },
+  { title: "Feeding & Nutrition", href: "/guides/ball-python/feeding-nutrition" },
+  { title: "Handling & Behavior", href: "/guides/ball-python/handling-behavior" },
+  { title: "Health & Preventive Care", href: "/guides/ball-python/health-preventive-care" },
+  { title: "Common Mistakes & Troubleshooting", href: "/guides/ball-python/common-mistakes-troubleshooting" },
 ];
 
 const resources = [
@@ -101,7 +108,7 @@ export default function BallPythonGuidePage() {
         <section className="mt-16 rounded-2xl border border-[#2ECC71]/30 bg-[#0E2517] p-8">
           <h2 className="text-2xl font-bold text-[#75E8A4]">Want the complete guide?</h2>
           <p className="mt-3 max-w-3xl text-gray-300">
-            The complete Ball Python care reference is already available online, while the chapter-by-chapter edition continues to expand. You can also download the free Quick-Start PDF or purchase the full Ball Python 101 PDF from the care reference page.
+            The complete Ball Python care reference is already available online, and the chapter-by-chapter edition covers all fifteen core topics. You can also download the free Quick-Start PDF or purchase the full Ball Python 101 PDF from the care reference page.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href="/species/ball-python" className="rounded-xl bg-green-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-green-700">Open complete reference</Link>
