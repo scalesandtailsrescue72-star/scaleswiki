@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/app/components/Navbar";
 import { Footer } from "@/app/components/Footer";
+import { veterinaryReviewStatus } from "../review-status";
 
 export const metadata: Metadata = {
   title: "Thermal Gradients for Reptiles",
@@ -40,7 +41,7 @@ export default function ThermalGradientArticle() {
 
       <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
         <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300">
-          ← All Articles
+          ← Reptile Care Learning Center
         </Link>
 
         <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">
@@ -49,6 +50,7 @@ export default function ThermalGradientArticle() {
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
           The Thermal Gradient: Why One Temperature Is Never Enough for Your Reptile
         </h1>
+        <p className="mt-4 text-sm font-medium text-amber-200">{veterinaryReviewStatus}</p>
         <p className="mt-6 text-xl leading-8 text-gray-300">
           Reptiles rely on environmental heat and behavior to regulate body temperature. A well-designed enclosure therefore needs more than one “correct” reading: it needs a usable range that lets the animal move between warmer and cooler areas as its needs change.
         </p>
@@ -211,9 +213,19 @@ export default function ThermalGradientArticle() {
             </Link>
           </div>
         </div>
+        <section className="mt-12 border-t border-white/10 pt-10">
+          <h2 className="text-2xl font-bold">Related ScalesWiki resources</h2>
+          <ul className="mt-4 space-y-3">
+            <li><Link className={sourceClass} href="/guides/ball-python/heating-temperature">Ball Python guide to heating and temperature</Link></li>
+            <li><Link className={sourceClass} href="/academy/ball-python/lessons/8">Academy lesson on heating and temperature</Link></li>
+            <li><Link className={sourceClass} href="/articles/quarantine-for-new-reptiles">Quarantine for new reptiles</Link></li>
+          </ul>
+        </section>
+
       </article>
 
       <Footer />
     </main>
   );
 }
+
