@@ -13,7 +13,7 @@ const cards = [
     icon: "🎓",
     title: "ScalesWiki Academy",
     description:
-      "Ball Python 101 is live with 12 lessons, quizzes, progress tracking, a final exam, and a completion certificate.",
+      "Ball Python 101 is live with 15 lessons, quizzes, progress tracking, a final exam, and a completion certificate.",
     href: "/academy",
     cta: "Start Ball Python 101 →",
   },
@@ -64,7 +64,7 @@ export function Hero() {
         </Link>
       </div>
 
-      <p className="mt-4 text-sm text-gray-400">1 course live · 12 lessons · 2–3 hours · self-paced</p>
+      <p className="mt-4 text-sm text-gray-400">1 course live · 15 lessons · 2–3 hours · self-paced</p>
 
       <div className="mt-14 grid gap-6 text-left sm:grid-cols-3">
         {cards.map((card) => (
