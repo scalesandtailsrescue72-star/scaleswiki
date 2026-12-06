@@ -67,7 +67,7 @@ export default async function LearningArticlePage({ params }: PageProps) {
       <Navbar />
       <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-        <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300"><- ScalesWiki Learning Center</Link>
+        <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300">&larr; ScalesWiki Learning Center</Link>
         <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">{article.category}</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{article.title}</h1>
         <p className="mt-6 text-xl leading-8 text-gray-300">{article.summary}</p>
