@@ -28,6 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/articles",
     "/articles/quarantine-for-new-reptiles",
     "/articles/thermal-gradient-for-healthy-reptiles",
+    "/articles/ball-python-not-eating",
+    "/articles/crested-gecko-diet",
+    "/articles/reptile-body-language",
+    "/articles/uvb-lighting-myths-guide",
+    "/articles/corn-snake-escape-proofing",
     "/founders-tree",
     "/rescue",
     "/shop",
@@ -46,3 +51,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : route === "/species/ball-python" || route === "/articles" ? 0.9 : 0.7,
   }));
 }
+

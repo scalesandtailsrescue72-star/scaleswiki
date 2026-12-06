@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     title: "The Thermal Gradient: Why One Temperature Is Never Enough for Your Reptile",
     description:
       "Practical, evidence-informed guidance for building and measuring a safer reptile thermal gradient.",
+    publishedTime: "2026-08-18T12:00:00Z",
+    modifiedTime: "2026-12-06T12:00:00Z",
+    tags: ["Husbandry & Enclosures", "thermoregulation", "reptile care"],
   },
   twitter: {
     card: "summary_large_image",
@@ -39,8 +42,9 @@ export default function ThermalGradientArticle() {
       <Navbar />
 
       <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: "The Thermal Gradient: Why One Temperature Is Never Enough for Your Reptile", description: "An evidence-informed guide to reptile thermal gradients, behavioral thermoregulation, thermostat use, temperature measurement, and enclosure setup.", datePublished: "2026-08-18T12:00:00Z", dateModified: "2026-12-06T12:00:00Z", mainEntityOfPage: "https://scaleswiki.org/articles/thermal-gradient-for-healthy-reptiles", author: { "@type": "Organization", name: "ScalesWiki Editorial Team" }, publisher: { "@type": "Organization", name: "ScalesWiki", url: "https://scaleswiki.org" }, articleSection: "Husbandry & Enclosures" }).replace(/</g, "\\u003c") }} />
         <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300">
-          ← All Articles
+           All Articles
         </Link>
 
         <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">
@@ -50,8 +54,10 @@ export default function ThermalGradientArticle() {
           The Thermal Gradient: Why One Temperature Is Never Enough for Your Reptile
         </h1>
         <p className="mt-6 text-xl leading-8 text-gray-300">
-          Reptiles rely on environmental heat and behavior to regulate body temperature. A well-designed enclosure therefore needs more than one “correct” reading: it needs a usable range that lets the animal move between warmer and cooler areas as its needs change.
+          Reptiles rely on environmental heat and behavior to regulate body temperature. A well-designed enclosure therefore needs more than one "correct" reading: it needs a usable range that lets the animal move between warmer and cooler areas as its needs change.
         </p>
+        <p className="mt-4 text-sm leading-6 text-gray-400">By the ScalesWiki Editorial Team � Originally published August 18, 2026 � Revised December 6, 2026</p>
+        <div className="mt-6 rounded-2xl border border-amber-400/20 bg-amber-950/20 p-5 text-sm leading-7 text-gray-300"><strong className="text-amber-200">Review disclosure:</strong> This educational article was researched and edited by ScalesWiki. It has not been reviewed or approved by a veterinarian. It is not a substitute for individualized veterinary advice.</div>
 
         <div className="mt-8 rounded-2xl border border-green-500/20 bg-green-950/30 p-6">
           <p className="font-semibold text-green-300">The practical standard</p>
@@ -204,7 +210,7 @@ export default function ThermalGradientArticle() {
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/species" className="rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-500">
-              Explore Species Guides →
+              Explore Species Guides 
             </Link>
             <Link href="/academy" className="rounded-xl border border-green-600 px-6 py-3 font-semibold text-green-300 transition hover:bg-green-950/50">
               Enter Academy
@@ -217,3 +223,4 @@ export default function ThermalGradientArticle() {
     </main>
   );
 }
+
