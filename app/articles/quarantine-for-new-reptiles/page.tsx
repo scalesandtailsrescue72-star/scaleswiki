@@ -101,7 +101,7 @@ export default function QuarantineArticle() {
           </ul>
         </section>
 
-        <div className="mt-12 rounded-3xl bg-green-900/30 p-8 text-center"><h2 className="text-2xl font-bold">Build better husbandry from the ground up.</h2><p className="mx-auto mt-3 max-w-2xl text-gray-300">Continue with structured ScalesWiki lessons and practical reptile-care education.</p><Link href="/academy" className="mt-6 inline-block rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-500">Start Learning -></Link></div>
+        <div className="mt-12 rounded-3xl bg-green-900/30 p-8 text-center"><h2 className="text-2xl font-bold">Build better husbandry from the ground up.</h2><p className="mx-auto mt-3 max-w-2xl text-gray-300">Continue with structured ScalesWiki lessons and practical reptile-care education.</p><Link href="/academy" className="mt-6 inline-block rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-500">Start Learning &rarr;</Link></div>
       </article>
       <Footer />
     </main>
