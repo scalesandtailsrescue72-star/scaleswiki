@@ -210,7 +210,7 @@ export default function ThermalGradientArticle() {
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/species" className="rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-500">
-              Explore Species Guides ->
+              Explore Species Guides &rarr;
             </Link>
             <Link href="/academy" className="rounded-xl border border-green-600 px-6 py-3 font-semibold text-green-300 transition hover:bg-green-950/50">
               Enter Academy
