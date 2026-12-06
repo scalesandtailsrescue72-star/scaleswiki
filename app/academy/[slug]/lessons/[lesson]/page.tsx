@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import type { LessonExtended } from "@/app/academy/types/course";
 import { LessonPage } from "@/app/academy/lib/lessonPage";
+import { getBallPythonChapterReading } from "@/app/academy/lib/ballPythonChapterReading";
 import { loadLesson } from "@/app/academy/lib/loadLesson";
 import { getCourseBySlug } from "@/app/academy/data";
 
@@ -45,9 +47,11 @@ export default async function Page({ params }: LessonPageProps) {
     notFound();
   }
 
-  const lessonContent = await loadLesson(course.slug, lessonNumber);
-  const lessonContentText = (lessonContent as any).content ?? String(lessonContent);
-  const fm = (lessonContent as any).data ?? {};
+  const ChapterReading = course.slug === "ball-python"
+    ? getBallPythonChapterReading(currentLesson.guideHref)
+    : undefined;
+  const { content: lessonContentText, data } = await loadLesson(course.slug, lessonNumber);
+  const fm = data as Partial<LessonExtended> & { estimatedTime?: string };
 
   const mergedLesson = {
     ...currentLesson,
@@ -69,6 +73,7 @@ export default async function Page({ params }: LessonPageProps) {
       course={course}
       currentLesson={mergedLesson}
       lessonContent={lessonContentText}
+      chapterReading={ChapterReading && <ChapterReading />}
       previousLesson={previousLesson}
       nextLesson={nextLesson}
     />

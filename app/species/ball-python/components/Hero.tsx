@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function Hero() {
   return (
-    <section className="relative h-[70vh] min-h-[600px]">
+    <section className="relative isolate flex min-h-[600px] items-center py-20 lg:min-h-[70vh]">
 
       {/* Background Image */}
       <Image
@@ -12,14 +12,14 @@ export function Hero() {
         priority
         fetchPriority="high"
         sizes="100vw"
-        className="object-cover object-center"
+        className="-z-20 object-cover object-center"
       />
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#08120D] via-[#08120D]/60 to-black/40" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#08120D] via-[#08120D]/60 to-black/40" />
 
       {/* Content */}
-      <div className="absolute inset-0 flex items-center">
+      <div className="w-full">
 
         <div className="mx-auto flex w-full max-w-7xl px-6 lg:px-8">
 
@@ -29,8 +29,8 @@ export function Hero() {
               Species Guide
             </span>
 
-            <h1 className="mt-8 text-6xl font-black tracking-tight text-white lg:text-7xl">
-              Ball Python
+            <h1 className="mt-8 text-4xl font-black sm:text-6xl tracking-tight text-white lg:text-7xl">
+              Ball Python Care Guide
             </h1>
 
             <p className="mt-4 text-3xl italic text-green-300">

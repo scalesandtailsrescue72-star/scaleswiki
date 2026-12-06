@@ -25,7 +25,10 @@ export async function getCourseProgress(
     throw error;
   }
 
-  const completedLessons = data?.length ?? 0;
+  const completedLessons = new Set(
+    (data ?? []).map((lesson) => lesson.lesson_number)
+      .filter((number) => number >= 1 && number <= totalLessons)
+  ).size;
 
   const completedNumbers = new Set(
     (data ?? []).map((lesson) => lesson.lesson_number)
@@ -45,17 +48,22 @@ export async function getCourseProgress(
       ? 0
       : Math.round((completedLessons / totalLessons) * 100);
 
-  // Temporary values until final exam & certificate
-  // are migrated to Supabase.
-  const passedExam = false;
-  const earnedCertificate = false;
+  const [{ data: exam, error: examError }, { data: certificate, error: certificateError }] = await Promise.all([
+    supabase.from("final_exam_results").select("passed")
+      .eq("user_id", userId).eq("course_slug", courseSlug).maybeSingle(),
+    supabase.from("certificates").select("id")
+      .eq("user_id", userId).eq("course_slug", courseSlug).maybeSingle(),
+  ]);
+
+  if (examError) console.error("Unable to load Academy exam status", examError);
+  if (certificateError) console.error("Unable to load Academy certificate status", certificateError);
 
   return {
     completedLessons,
     totalLessons,
     percent,
     nextLesson,
-    passedExam,
-    earnedCertificate,
+    passedExam: !!exam?.passed || !!certificate,
+    earnedCertificate: !!certificate,
   };
 }

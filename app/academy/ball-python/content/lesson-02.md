@@ -1,3 +1,9 @@
+---
+plate:
+  src: "/academy/plates/ball-python/01-natural-history.webp.webp"
+  alt: "Ball python natural history"
+---
+
 # Natural History
 
 ## Why Natural History Matters
@@ -179,3 +185,11 @@ Ball Pythons evolved in western and central Africa where they occupy grasslands,
 Their natural history explains many of the husbandry recommendations presented throughout this course. Rather than memorizing care instructions, successful keepers understand how natural behaviors influence captive care.
 
 The strongest reptile keepers are those who understand not only **what** to do, but **why** those practices benefit the animal.
+
+## Guide takeaways
+
+Ball pythons are native to West and Central Africa. They use sheltered microhabitats, are active mainly around dusk and at night, and hunt by ambush. Their natural history informs the use of secure hides and a thermal gradient.
+
+## Assigned reading
+
+Read [Natural History](/guides/ball-python/natural-history) before taking the knowledge check.

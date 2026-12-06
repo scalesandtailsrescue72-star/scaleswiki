@@ -2,7 +2,7 @@ import { ballPythonMetadata } from "./metadata";
 import Link from "next/link";
 
 export const metadata = ballPythonMetadata(
-  "Ball Python Care Guide for Beginners",
+  "Ball Python Chapter Library",
   "Read 15 free ball python care chapters on setup, temperature, humidity, feeding, and health. Download the Quick-Start PDF or take the free Academy course.",
 );
 
@@ -26,10 +26,10 @@ const chapters = [
 
 const resources = [
   {
-    title: "Complete Ball Python Care Reference",
+    title: "Ball Python Care Guide",
     description: "Read the full ScalesWiki husbandry reference covering enclosure design, heating, humidity, feeding, handling, health, and more.",
     href: "/species/ball-python",
-    cta: "Open full care reference →",
+    cta: "Open care guide →",
   },
   {
     title: "Ball Python Supplies & Shopping List",
@@ -55,8 +55,7 @@ export default function BallPythonGuidePage() {
   return (
     <main className="min-h-screen bg-[#08120D] text-[#F5F5F5]">
       <section className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#2ECC71]">Ball Python Resource Center</p>
-        <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Ball Python Care Guide</h1>
+        <h1 className="text-4xl font-semibold sm:text-5xl">Ball Python Chapter Library</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-[#B4B9B6]">
           Read 15 free chapters on ball python care, from deciding whether to keep one to setting up an enclosure, feeding, and monitoring health.
         </p>
@@ -81,7 +80,7 @@ export default function BallPythonGuidePage() {
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#2ECC71]">Published chapters</p>
               <h2 className="mt-2 text-3xl font-semibold">Read chapter by chapter</h2>
             </div>
-            <Link href="/species/ball-python" className="text-sm font-semibold text-[#75E8A4] hover:text-white">Prefer the full reference? Open it here →</Link>
+            <Link href="/species/ball-python" className="text-sm font-semibold text-[#75E8A4] hover:text-white">Read the Ball Python Care Guide →</Link>
           </div>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

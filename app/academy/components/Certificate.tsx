@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { getCertificate } from "../lib/progressStore";
 import { supabase } from "@/app/lib/database/supabase";
 
 type CertificateProps = { courseTitle: string; courseSlug: string };
@@ -21,7 +22,18 @@ export default function Certificate({ courseTitle, courseSlug }: CertificateProp
     async function loadCertificate() {
       const { data: { session } } = await supabase.auth.getSession();
       const user = session?.user;
-      if (!user) { if (mounted) setLoading(false); return; }
+      if (!user) {
+        const localCertificate = getCertificate(courseSlug);
+        if (mounted) {
+          setStudentName("Academy Student");
+          setCertificate(localCertificate?.earned ? {
+            certificate_number: localCertificate.certificateId,
+            issued_at: localCertificate.earnedAt,
+          } : null);
+          setLoading(false);
+        }
+        return;
+      }
 
       const { data: profile } = await supabase
         .from("profiles")
@@ -41,16 +53,13 @@ export default function Certificate({ courseTitle, courseSlug }: CertificateProp
         .eq("course_slug", courseSlug)
         .maybeSingle<CertificateRecord>();
 
-      if (mounted && certificateData && !certificateError) setCertificate(certificateData);
+      if (mounted) setCertificate(certificateError ? null : certificateData);
       if (mounted) setLoading(false);
     }
 
-    loadCertificate();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) loadCertificate();
-    });
+    void loadCertificate().catch(() => { if (mounted) setLoading(false); });
 
-    return () => { mounted = false; subscription.unsubscribe(); };
+    return () => { mounted = false; };
   }, [courseSlug]);
 
   if (loading) {
