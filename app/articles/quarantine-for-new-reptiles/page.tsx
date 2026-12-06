@@ -38,7 +38,7 @@ export default function QuarantineArticle() {
       <Navbar />
       <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: "Quarantine: The Habit That Protects Every Reptile You'll Ever Keep", description: "A practical, evidence-informed guide to reptile quarantine, biosecurity, observation, veterinary screening, and safer collection management.", datePublished: "2026-08-25T12:00:00Z", dateModified: "2026-12-06T12:00:00Z", mainEntityOfPage: "https://scaleswiki.org/articles/quarantine-for-new-reptiles", author: { "@type": "Organization", name: "ScalesWiki Editorial Team" }, publisher: { "@type": "Organization", name: "ScalesWiki", url: "https://scaleswiki.org" }, articleSection: "Health & Wellness" }).replace(/</g, "\\u003c") }} />
-        <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300"><- All Articles</Link>
+        <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300">&larr; All Articles</Link>
         <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">Biosecurity  and  Preventive Care</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Quarantine: The Habit That Protects Every Reptile You'll Ever Keep</h1>
         <p className="mt-6 text-xl leading-8 text-gray-300">New reptiles bring more than a new enclosure and a hopeful keeper. They can also bring mites, parasites, bacteria, and viruses from previous environments. Quarantine creates time and distance to identify problems before they reach other animals.</p>
