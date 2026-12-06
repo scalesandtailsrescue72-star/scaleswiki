@@ -77,7 +77,7 @@ export const learningArticles: LearningArticle[] = [
     sections: [
       { heading: "Choose a complete staple", paragraphs: [
         "Crested geckos are omnivores. In captivity, a reputable complete powdered diet formulated specifically for crested geckos is a convenient nutritional base. Check the label to distinguish a complete diet from a treat or fruit-only blend, follow the manufacturer's mixing and storage directions, and keep fresh water available.",
-        "Do not substitute baby food, fruit pur�e, or a homemade fruit-only mix as a complete long-term diet. Those foods are not reliably balanced for a reptile's calcium, phosphorus, protein, vitamins and trace nutrients. Avoid assuming that every commercial product or flavor is nutritionally equivalent; the label and formulation matter."
+        "Do not substitute baby food, fruit puree, or a homemade fruit-only mix as a complete long-term diet. Those foods are not reliably balanced for a reptile's calcium, phosphorus, protein, vitamins and trace nutrients. Avoid assuming that every commercial product or flavor is nutritionally equivalent; the label and formulation matter."
       ]},
       { heading: "Offer insects thoughtfully", paragraphs: [
         "Appropriately sized captive-bred feeder insects can provide dietary variety and opportunities for foraging. Gut-load feeders with a suitable nutritious food and use a calcium supplement only as directed for the gecko's overall diet and lighting plan. Insects have very different calcium-to-phosphorus profiles, so dusting and variety are not optional details when insects form a meaningful part of the diet.",
