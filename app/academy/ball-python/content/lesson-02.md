@@ -1,3 +1,9 @@
+---
+plate:
+  src: "/academy/plates/ball-python/01-natural-history.webp.webp"
+  alt: "Ball python natural history"
+---
+
 # Natural History
 
 ## Why Natural History Matters

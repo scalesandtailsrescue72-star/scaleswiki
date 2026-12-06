@@ -19,6 +19,7 @@ import type { Course, LessonExtended } from "../types/course";
 type LessonProgressProps = {
   course: Course;
   lesson: LessonExtended;
+  readingHref?: string;
 };
 
 function subscribeToProgress(refresh: () => void) {
@@ -29,6 +30,7 @@ function subscribeToProgress(refresh: () => void) {
 export default function LessonProgress({
   course,
   lesson,
+  readingHref,
 }: LessonProgressProps) {
   const progressKey = `${course.slug}:${lesson.number}`;
   const [completedOnAccount, setCompletedOnAccount] = useState<string>();
@@ -92,6 +94,7 @@ export default function LessonProgress({
           <Quiz
             key={lesson.number}
             questions={lesson.quizQuestions}
+            readingHref={readingHref}
             passingScore={course.slug === "ball-python" ? BALL_PYTHON_PASSING_SCORE : undefined}
             onComplete={handleQuizComplete}
           />

@@ -1,3 +1,9 @@
+---
+plate:
+  src: "/illustrations/ball-python-enclosure-blueprint-v1.jpg"
+  alt: "Recommended adult ball python enclosure layout"
+---
+
 ## Guide takeaways
 
 Plan for a secure, ventilated enclosure that supports stable heat and humidity. Include warm and cool areas, secure hides, water, substrate and opportunities to climb or explore. Inspect latches, door gaps and cable openings and spot-clean waste promptly.

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 import LessonProgress from "../components/LessonProgress";
@@ -10,6 +11,7 @@ type LessonPageProps = {
   course: Course;
   currentLesson: LessonExtended;
   lessonContent: string;
+  chapterReading?: ReactNode;
   previousLesson?: LessonExtended;
   nextLesson?: LessonExtended;
 };
@@ -18,6 +20,7 @@ export function LessonPage({
   course,
   currentLesson,
   lessonContent,
+  chapterReading,
   previousLesson,
   nextLesson,
 }: LessonPageProps) {
@@ -45,7 +48,7 @@ export function LessonPage({
 
   return (
 
-    <main className="min-h-screen bg-[#08120D] px-6 py-12 text-white">
+    <main className="min-h-screen bg-[#08120D] px-4 py-12 sm:px-6 text-white">
 
       <div className="mx-auto max-w-5xl">
 
@@ -55,12 +58,12 @@ export function LessonPage({
         </p>
 
 
-        <div className="mt-2 flex items-start justify-between gap-6">
+        <div className="mt-2 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
 
 
           <div>
 
-            <h1 className="text-4xl font-bold">
+            <h1 className="text-3xl font-bold sm:text-4xl">
               Lesson {currentLesson.number}: {currentLesson.title}
             </h1>
 
@@ -80,7 +83,7 @@ export function LessonPage({
           </div>
 
 
-          <div className="w-48">
+          <div className="w-full sm:w-48 sm:shrink-0">
 
             <CourseProgress
               courseId={course.slug}
@@ -144,11 +147,25 @@ export function LessonPage({
 
 
 
-        <section className="mt-12">
-
-          <MarkdownLesson content={lessonContent} />
-
-        </section>
+        {chapterReading ? (
+          <>
+            <a href="#knowledge-check" className="mt-6 inline-block text-green-300 underline">
+              Jump to knowledge check
+            </a>
+            <article
+              id="chapter-reading"
+              tabIndex={-1}
+              aria-label={currentLesson.title + " chapter reading"}
+              className="mt-6 scroll-mt-24 rounded-2xl border border-white/10 bg-[#122018] p-4 leading-8 [overflow-wrap:anywhere] sm:p-8"
+            >
+              {chapterReading}
+            </article>
+          </>
+        ) : (
+          <section className="mt-12">
+            <MarkdownLesson content={lessonContent} />
+          </section>
+        )}
 
 
 
@@ -184,6 +201,7 @@ export function LessonPage({
         <LessonProgress
           course={course}
           lesson={currentLesson}
+          readingHref={chapterReading ? "#chapter-reading" : undefined}
         />
 
 
@@ -299,34 +317,36 @@ export function LessonPage({
 
 
 
-        <section className="mt-12 rounded-xl bg-[#102017] p-8">
+        {!chapterReading && (
+          <section className="mt-12 rounded-xl bg-[#102017] p-8">
 
 
-          <h2 className="text-2xl font-bold text-green-300">
-            Continue Reading
-          </h2>
+            <h2 className="text-2xl font-bold text-green-300">
+              Continue Reading
+            </h2>
 
 
-          <p className="mt-4 text-gray-300">
-            Ready to dive deeper? Continue reading the complete guide for
-            additional husbandry information.
-          </p>
+            <p className="mt-4 text-gray-300">
+              Ready to dive deeper? Continue reading the complete guide for
+              additional husbandry information.
+            </p>
 
 
-          <Link
-            href={currentLesson.guideHref}
-            className="mt-6 inline-block rounded-lg bg-green-600 px-6 py-3 font-medium hover:bg-green-700"
-          >
-            Open Guide →
-          </Link>
+            <Link
+              href={currentLesson.guideHref}
+              className="mt-6 inline-block rounded-lg bg-green-600 px-6 py-3 font-medium hover:bg-green-700"
+            >
+              Open Guide →
+            </Link>
 
 
-        </section>
+          </section>
+        )}
 
 
 
 
-        <div className="mt-16 flex justify-between">
+        <div className="mt-16 flex flex-wrap justify-between gap-4">
 
 
           {previousLesson ? (

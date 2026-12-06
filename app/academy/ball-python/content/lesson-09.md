@@ -1,4 +1,7 @@
 ---
+plate:
+  src: "/academy/plates/ball-python/05-humidity.webp.webp"
+  alt: "Ball python enclosure humidity"
 guide: Ball Python
 edition: 1.0
 status: Draft for Veterinary Review

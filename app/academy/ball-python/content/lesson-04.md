@@ -1,7 +1,4 @@
 ---
-plate:
-  src: "/academy/plates/ball-python/03-preparing-before-you-buy.webp.webp"
-  alt: "Technical plate — Preparing Before You Buy"
 ---
 
 # Preparing Before You Buy

@@ -11,6 +11,7 @@ type QuizProps = {
   title?: string;
   questions: QuizQuestion[];
   passingScore?: number;
+  readingHref?: string;
   busy?: boolean;
   onComplete?: (result: QuizResult) => void;
 };
@@ -19,6 +20,7 @@ export default function Quiz({
   title = "Knowledge Check",
   questions,
   passingScore = 85,
+  readingHref,
   busy = false,
   onComplete,
 }: QuizProps) {
@@ -41,11 +43,17 @@ export default function Quiz({
   }
 
   return (
-    <section className="mt-12">
+    <section id={readingHref ? "knowledge-check" : undefined} tabIndex={readingHref ? -1 : undefined} className="mt-12 scroll-mt-24">
       <h2 className="text-3xl font-bold text-green-300">{title}</h2>
       <p className="mt-2 text-gray-300">
         Answer all {questions.length} questions. A score of {passingScore}% is required to pass.
       </p>
+
+      {readingHref && (
+        <a href={readingHref} className="mt-3 inline-block text-green-300 underline">
+          Review chapter reading
+        </a>
+      )}
 
       {attempt.length === 0 ? (
         <button type="button" onClick={startAttempt} disabled={!questions.length}
@@ -58,7 +66,7 @@ export default function Quiz({
           <div className="space-y-8">
             {attempt.map((question, questionIndex) => (
               <fieldset key={question.id ?? questionIndex}
-                className="rounded-xl border border-green-900/50 bg-[#0C1812] p-6">
+                className="min-w-0 rounded-xl border border-green-900/50 bg-[#0C1812] p-4 sm:p-6">
                 <legend className="px-2 font-semibold text-green-300">
                   {questionIndex + 1}. {question.question}
                 </legend>

@@ -1,3 +1,9 @@
+---
+plate:
+  src: "/academy/plates/ball-python/04-lighting.webp.webp"
+  alt: "Ball python enclosure lighting"
+---
+
 ## Guide takeaways
 
 Use a timer for a consistent day and night cycle, and provide darkness overnight. Offer shaded retreats. Follow lamp-specific guidance on distance and mesh, and use measured output when assessing UVB exposure.

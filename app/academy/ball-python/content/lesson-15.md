@@ -1,3 +1,9 @@
+---
+plate:
+  src: "/academy/plates/ball-python/08-handling.webp.webp"
+  alt: "Ball python handling"
+---
+
 ## Guide takeaways
 
 Let a new snake settle and establish feeding before optional handling. Keep sessions low and secure, support the body, and stop if the snake repeatedly tries to escape or becomes defensive. Provide opportunities to climb and explore in a secure enclosure, and wash hands before and after contact.
