@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/app/components/Navbar";
 import { Footer } from "@/app/components/Footer";
+import { veterinaryReviewStatus } from "../review-status";
 
 export const metadata: Metadata = {
   title: "Quarantine for New Reptiles",
@@ -34,9 +35,10 @@ export default function QuarantineArticle() {
     <main className="min-h-screen bg-[#0B1411] text-white">
       <Navbar />
       <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
-        <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300">← All Articles</Link>
+        <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300">← Reptile Care Learning Center</Link>
         <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">Biosecurity • Preventive Care</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Quarantine: The Habit That Protects Every Reptile You’ll Ever Keep</h1>
+        <p className="mt-4 text-sm font-medium text-amber-200">{veterinaryReviewStatus}</p>
         <p className="mt-6 text-xl leading-8 text-gray-300">New reptiles bring more than a new enclosure and a hopeful keeper. They can also bring mites, parasites, bacteria, and viruses from previous environments. Quarantine creates time and distance to identify problems before they reach other animals.</p>
 
         <div className="mt-8 rounded-2xl border border-green-500/20 bg-green-950/30 p-6">
@@ -96,8 +98,18 @@ export default function QuarantineArticle() {
         </section>
 
         <div className="mt-12 rounded-3xl bg-green-900/30 p-8 text-center"><h2 className="text-2xl font-bold">Build better husbandry from the ground up.</h2><p className="mx-auto mt-3 max-w-2xl text-gray-300">Continue with structured ScalesWiki lessons and practical reptile-care education.</p><Link href="/academy" className="mt-6 inline-block rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-500">Start Learning →</Link></div>
+        <section className="mt-12 border-t border-white/10 pt-10">
+          <h2 className="text-2xl font-bold">Related ScalesWiki resources</h2>
+          <ul className="mt-4 space-y-3">
+            <li><Link className={sourceClass} href="/guides/ball-python/quarantine-biosecurity">Ball Python guide to quarantine and biosecurity</Link></li>
+            <li><Link className={sourceClass} href="/academy/ball-python/lessons/6">Academy lesson on quarantine and biosecurity</Link></li>
+            <li><Link className={sourceClass} href="/articles/thermal-gradient-for-healthy-reptiles">How to set up a reptile thermal gradient</Link></li>
+          </ul>
+        </section>
+
       </article>
       <Footer />
     </main>
   );
 }
+
