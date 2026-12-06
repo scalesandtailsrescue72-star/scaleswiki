@@ -38,11 +38,11 @@ export default function QuarantineArticle() {
       <Navbar />
       <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: "Quarantine: The Habit That Protects Every Reptile You'll Ever Keep", description: "A practical, evidence-informed guide to reptile quarantine, biosecurity, observation, veterinary screening, and safer collection management.", datePublished: "2026-08-25T12:00:00Z", dateModified: "2026-12-06T12:00:00Z", mainEntityOfPage: "https://scaleswiki.org/articles/quarantine-for-new-reptiles", author: { "@type": "Organization", name: "ScalesWiki Editorial Team" }, publisher: { "@type": "Organization", name: "ScalesWiki", url: "https://scaleswiki.org" }, articleSection: "Health & Wellness" }).replace(/</g, "\\u003c") }} />
-        <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300"> All Articles</Link>
-        <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">Biosecurity  Preventive Care</p>
+        <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300"><- All Articles</Link>
+        <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">Biosecurity  and  Preventive Care</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Quarantine: The Habit That Protects Every Reptile You'll Ever Keep</h1>
         <p className="mt-6 text-xl leading-8 text-gray-300">New reptiles bring more than a new enclosure and a hopeful keeper. They can also bring mites, parasites, bacteria, and viruses from previous environments. Quarantine creates time and distance to identify problems before they reach other animals.</p>
-        <p className="mt-4 text-sm leading-6 text-gray-400">By the ScalesWiki Editorial Team � Originally published August 25, 2026 � Revised December 6, 2026</p>
+        <p className="mt-4 text-sm leading-6 text-gray-400">By the ScalesWiki Editorial Team  |  Originally published August 25, 2026  |  Revised December 6, 2026</p>
         <div className="mt-6 rounded-2xl border border-amber-400/20 bg-amber-950/20 p-5 text-sm leading-7 text-gray-300"><strong className="text-amber-200">Review disclosure:</strong> This educational article was researched and edited by ScalesWiki. It has not been reviewed or approved by a veterinarian. It is not a substitute for individualized veterinary advice.</div>
 
         <div className="mt-8 rounded-2xl border border-green-500/20 bg-green-950/30 p-6">
@@ -60,7 +60,7 @@ export default function QuarantineArticle() {
         <div className="space-y-12">
           <Section id="what-it-is" title="What quarantine actually is">
             <p>Quarantine means housing a new arrival separately from established animals for a defined observation period. A separate room provides a stronger biosecurity barrier and reduces opportunities for direct, equipment-mediated, and environmental cross-contamination.</p>
-            <ul className="list-disc space-y-3 pl-6"><li><strong className="text-white">Separate room:</strong> not merely another enclosure beside established reptiles.</li><li><strong className="text-white">Separate equipment:</strong> dedicated tongs, bowls, cleaning tools, d�cor, and other supplies.</li><li><strong className="text-white">Separate care order:</strong> care for established animals first and quarantined or sick animals afterward, with appropriate hand hygiene and cleaning between groups.</li></ul>
+            <ul className="list-disc space-y-3 pl-6"><li><strong className="text-white">Separate room:</strong> not merely another enclosure beside established reptiles.</li><li><strong className="text-white">Separate equipment:</strong> dedicated tongs, bowls, cleaning tools, d | cor, and other supplies.</li><li><strong className="text-white">Separate care order:</strong> care for established animals first and quarantined or sick animals afterward, with appropriate hand hygiene and cleaning between groups.</li></ul>
             <p>A quarantine enclosure should prioritize easy observation, sanitation, species-appropriate security, and correct environmental conditions. Disposable or easily cleaned substrate and minimal, cleanable furnishings can make parasites, abnormal stools, and other changes easier to detect.</p>
           </Section>
 
@@ -101,7 +101,7 @@ export default function QuarantineArticle() {
           </ul>
         </section>
 
-        <div className="mt-12 rounded-3xl bg-green-900/30 p-8 text-center"><h2 className="text-2xl font-bold">Build better husbandry from the ground up.</h2><p className="mx-auto mt-3 max-w-2xl text-gray-300">Continue with structured ScalesWiki lessons and practical reptile-care education.</p><Link href="/academy" className="mt-6 inline-block rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-500">Start Learning </Link></div>
+        <div className="mt-12 rounded-3xl bg-green-900/30 p-8 text-center"><h2 className="text-2xl font-bold">Build better husbandry from the ground up.</h2><p className="mx-auto mt-3 max-w-2xl text-gray-300">Continue with structured ScalesWiki lessons and practical reptile-care education.</p><Link href="/academy" className="mt-6 inline-block rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-500">Start Learning -></Link></div>
       </article>
       <Footer />
     </main>
