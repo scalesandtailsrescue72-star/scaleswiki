@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
-import Quiz, { QuizResult } from "./Quiz";
+import Quiz, { type QuizResult } from "./Quiz";
 import LessonComplete from "./LessonComplete";
+import { BALL_PYTHON_PASSING_SCORE } from "../data/ball-python/assessment";
 
 import {
   completeLesson,
   isLessonComplete,
 } from "../lib/progressStore";
 
-import { saveLessonProgress } from "@/app/lib/services/progressService";
+import { getLessonProgress, saveLessonProgress } from "@/app/lib/services/progressService";
 import { supabase } from "@/app/lib/database/supabase";
 
 import type { Course, LessonExtended } from "../types/course";
@@ -18,31 +19,46 @@ import type { Course, LessonExtended } from "../types/course";
 type LessonProgressProps = {
   course: Course;
   lesson: LessonExtended;
+  readingHref?: string;
 };
+
+function subscribeToProgress(refresh: () => void) {
+  window.addEventListener("storage", refresh);
+  return () => window.removeEventListener("storage", refresh);
+}
 
 export default function LessonProgress({
   course,
   lesson,
+  readingHref,
 }: LessonProgressProps) {
-  const [completed, setCompleted] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const progressKey = `${course.slug}:${lesson.number}`;
+  const [completedOnAccount, setCompletedOnAccount] = useState<string>();
+  const completedLocally = useSyncExternalStore(
+    subscribeToProgress,
+    () => isLessonComplete(course.slug, lesson.number),
+    () => false,
+  );
 
   useEffect(() => {
-    setCompleted(
-      isLessonComplete(course.slug, lesson.number)
-    );
-    setMounted(true);
-  }, [course.slug, lesson.number]);
+    let active = true;
+
+    async function checkAccountProgress() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return;
+      const lessons = await getLessonProgress(session.user.id, course.slug);
+      if (active && lessons.some((record) => record.lesson_number === lesson.number && record.completed)) {
+        setCompletedOnAccount(progressKey);
+      }
+    }
+    if (!completedLocally) {
+      void checkAccountProgress().catch((error) => console.error("Unable to load lesson progress", error));
+    }
+    return () => { active = false; };
+  }, [completedLocally, course.slug, lesson.number, progressKey]);
 
   async function handleQuizComplete(result: QuizResult) {
-    console.log("Quiz completed:", result);
-
-    if (!result.passed) {
-      console.log("Quiz not passed.");
-      return;
-    }
-
-    // Keep local progress temporarily
+    if (!result.passed) return;
     completeLesson(
       course.slug,
       lesson.number,
@@ -50,22 +66,12 @@ export default function LessonProgress({
       result.percentage
     );
 
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    console.log("Supabase user:", user);
-    console.log("User error:", userError);
-
-    if (!user) {
-      console.log("No authenticated user found.");
-      setCompleted(true);
-      return;
-    }
-
     try {
-      console.log("Saving lesson progress...");
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) return;
 
       await saveLessonProgress({
         userId: user.id,
@@ -75,16 +81,10 @@ export default function LessonProgress({
         percentage: result.percentage,
       });
 
-      console.log("✅ Lesson progress saved successfully.");
     } catch (error) {
-      console.error("❌ Save failed:", error);
+      console.error("Unable to sync lesson progress", error);
     }
 
-    setCompleted(true);
-  }
-
-  if (!mounted) {
-    return null;
   }
 
   return (
@@ -92,12 +92,15 @@ export default function LessonProgress({
       {lesson.quizQuestions &&
         lesson.quizQuestions.length > 0 && (
           <Quiz
+            key={lesson.number}
             questions={lesson.quizQuestions}
+            readingHref={readingHref}
+            passingScore={course.slug === "ball-python" ? BALL_PYTHON_PASSING_SCORE : undefined}
             onComplete={handleQuizComplete}
           />
         )}
 
-      <LessonComplete completed={completed} />
+      <LessonComplete completed={completedLocally || completedOnAccount === progressKey} />
     </>
   );
 }

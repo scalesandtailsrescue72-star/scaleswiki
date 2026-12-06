@@ -90,3 +90,11 @@ Every chapter adds another piece to the foundation required to provide safe, eth
 Take your time, ask questions, and focus on understanding the concepts rather than simply memorizing facts.
 
 The goal of this course is not only to help you pass an exam—it is to help you become a confident and responsible keeper.
+
+## Guide takeaways
+
+Use the guide to build evidence-informed care habits. Plan for specialized care and a long-term commitment. Learn the species’ natural history before designing its enclosure.
+
+## Assigned reading
+
+Read [Introduction](/guides/ball-python/introduction) before taking the knowledge check.

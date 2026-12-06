@@ -1,0 +1,2 @@
+export const BALL_PYTHON_PASSING_SCORE = 80;
+export const BALL_PYTHON_EXAM_QUESTION_COUNT = 30;

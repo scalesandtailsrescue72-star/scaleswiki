@@ -100,15 +100,17 @@ export function completeFinalExam(
 
   const course = ensureCourse(progress, courseSlug);
 
-  course.finalExam = {
-    completed: true,
-    passed,
-    score,
-    percentage,
-    completedAt: new Date().toISOString(),
-  };
+  if (passed || !course.finalExam?.passed) {
+    course.finalExam = {
+      completed: true,
+      passed,
+      score,
+      percentage,
+      completedAt: new Date().toISOString(),
+    };
+  }
 
-  if (passed) {
+  if (passed && !course.certificate?.earned) {
     course.certificate = {
       earned: true,
       certificateId: `${courseSlug.toUpperCase()}-${Date.now()}`,
