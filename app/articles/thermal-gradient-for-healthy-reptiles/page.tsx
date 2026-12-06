@@ -44,7 +44,7 @@ export default function ThermalGradientArticle() {
       <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: "The Thermal Gradient: Why One Temperature Is Never Enough for Your Reptile", description: "An evidence-informed guide to reptile thermal gradients, behavioral thermoregulation, thermostat use, temperature measurement, and enclosure setup.", datePublished: "2026-08-18T12:00:00Z", dateModified: "2026-12-06T12:00:00Z", mainEntityOfPage: "https://scaleswiki.org/articles/thermal-gradient-for-healthy-reptiles", author: { "@type": "Organization", name: "ScalesWiki Editorial Team" }, publisher: { "@type": "Organization", name: "ScalesWiki", url: "https://scaleswiki.org" }, articleSection: "Husbandry & Enclosures" }).replace(/</g, "\\u003c") }} />
         <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300">
-          <- All Articles
+          &larr; All Articles
         </Link>
 
         <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">
