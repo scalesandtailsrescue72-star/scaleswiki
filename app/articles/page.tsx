@@ -72,7 +72,7 @@ export default function ArticlesPage() {
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-green-400">{category}</p>
                   <h3 className="mt-3 text-xl font-bold sm:text-2xl">{article.title}</h3>
                   <p className="mt-3 leading-7 text-gray-300">{article.summary}</p>
-                  <p className="mt-5 font-semibold text-green-300">Read article <span aria-hidden="true"></span></p>
+                  <p className="mt-5 font-semibold text-green-300">Read article <span aria-hidden="true">&rarr;</span></p>
                 </Link>)}
               </div>
             </section>;
