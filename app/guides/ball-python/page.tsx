@@ -67,6 +67,13 @@ export default function BallPythonGuidePage() {
           Start with the published chapters below, then use the complete care reference, Academy course, setup checklist, and downloadable guides to go deeper.
         </p>
 
+        <Link
+          href="/species/ball-python#guide-downloads"
+          className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-green-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
+        >
+          Buy the printable guide
+        </Link>
+
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {resources.map((resource) => (
             <Link
