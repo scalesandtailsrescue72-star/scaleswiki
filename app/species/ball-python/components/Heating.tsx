@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Callout } from "@/app/components/ui/Callout";
 import { SectionHeading } from "@/app/components/ui/SectionHeading";
 
@@ -13,6 +14,10 @@ export function Heating() {
         title="Creating a Safe Thermal Gradient"
         description="Ball Pythons rely on environmental temperatures to regulate their body functions. A properly designed thermal gradient allows them to choose the temperature they need throughout the day."
       />
+
+      <p className="mt-5 text-gray-300">
+        For a step-by-step setup, read <Link href="/articles/thermal-gradient-for-healthy-reptiles" className="font-semibold text-green-300 underline underline-offset-4 hover:text-green-200">how to build and measure a reptile thermal gradient</Link>.
+      </p>
 
       <div className="mt-16 grid gap-8 md:grid-cols-2">
 

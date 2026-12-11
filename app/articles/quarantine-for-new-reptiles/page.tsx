@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/app/components/Navbar";
 import { Footer } from "@/app/components/Footer";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     title: "Quarantine: The Habit That Protects Every Reptile You'll Ever Keep",
     description: "A practical, evidence-informed guide to reptile quarantine, biosecurity, observation, veterinary screening, and safer collection management.",
     publishedTime: "2026-08-25T12:00:00Z",
-    modifiedTime: "2026-12-06T12:00:00Z",
+    modifiedTime: "2026-12-11T16:00:00Z",
     tags: ["Health & Wellness", "quarantine", "biosecurity"],
   },
   twitter: {
@@ -37,7 +38,7 @@ export default function QuarantineArticle() {
     <main className="min-h-screen bg-[#0B1411] text-white">
       <Navbar />
       <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: "Quarantine: The Habit That Protects Every Reptile You'll Ever Keep", description: "A practical, evidence-informed guide to reptile quarantine, biosecurity, observation, veterinary screening, and safer collection management.", datePublished: "2026-08-25T12:00:00Z", dateModified: "2026-12-06T12:00:00Z", mainEntityOfPage: "https://scaleswiki.org/articles/quarantine-for-new-reptiles", author: { "@type": "Organization", name: "ScalesWiki Editorial Team" }, publisher: { "@type": "Organization", name: "ScalesWiki", url: "https://scaleswiki.org" }, articleSection: "Health & Wellness" }).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: "Quarantine: The Habit That Protects Every Reptile You'll Ever Keep", description: "A practical, evidence-informed guide to reptile quarantine, biosecurity, observation, veterinary screening, and safer collection management.", datePublished: "2026-08-25T12:00:00Z", dateModified: "2026-12-11T16:00:00Z", mainEntityOfPage: "https://scaleswiki.org/articles/quarantine-for-new-reptiles", author: { "@type": "Organization", name: "ScalesWiki Editorial Team" }, publisher: { "@type": "Organization", name: "ScalesWiki", url: "https://scaleswiki.org" }, articleSection: "Health & Wellness" }).replace(/</g, "\\u003c") }} />
         <Link href="/articles" className="text-sm font-semibold text-green-400 hover:text-green-300">&larr; All Articles</Link>
         <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-green-400">Biosecurity  and  Preventive Care</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Quarantine: The Habit That Protects Every Reptile You'll Ever Keep</h1>
@@ -73,6 +74,23 @@ export default function QuarantineArticle() {
             <ol className="list-decimal space-y-4 pl-6"><li><strong className="text-white">Observe consistently.</strong> Track appetite, stool, shedding, breathing, activity, and body weight. A digital scale and written log turn impressions into useful trends.</li><li><strong className="text-white">Care for established animals first.</strong> Quarantined animals come afterward to reduce cross-contamination.</li><li><strong className="text-white">Keep the enclosure clean and observable.</strong> Use easy-to-change substrate and furnishings that can be appropriately cleaned or replaced.</li><li><strong className="text-white">Practice hand and equipment hygiene.</strong> Dedicated supplies and careful cleaning are core biosecurity barriers.</li><li><strong className="text-white">Arrange veterinary evaluation.</strong> A reptile-experienced veterinarian can determine whether fecal testing or pathogen-specific screening is appropriate based on species, source, history, and examination findings.</li></ol>
           </Section>
 
+          <Section id="corn-snake-setup" title="A temporary corn snake quarantine setup">
+            <figure className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <Image
+                src="/images/articles/corn-snake-quarantine-setup.jpg"
+                alt="Corn snake in its temporary quarantine enclosure with shredded paper bedding, hides, and a large water bowl."
+                width={1536}
+                height={1152}
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="h-auto w-full"
+              />
+              <figcaption className="px-5 py-4 text-sm leading-6">
+                Our temporary setup uses shredded paper bedding, three hides, and one large water bowl. The simple layout makes cleanup and observation easier.
+              </figcaption>
+            </figure>
+            <p>We record the date, what we offered, and whether the snake ate so we can spot changes over time.</p>
+          </Section>
+
           <Section id="ending" title="When quarantine ends">
             <p>Do not release an animal from quarantine simply because a calendar date arrives. Consider the completed observation period together with the animal's appetite, stools, weight, behavior, examination findings, and any testing recommended by your veterinarian.</p>
             <p>If illness is detected, keep the animal isolated and work with your veterinarian to determine treatment, additional testing, and whether the quarantine period should restart or be extended. Adding another reptile to the same quarantine area can also change the risk picture and may require the timeline to be reconsidered.</p>
@@ -83,6 +101,7 @@ export default function QuarantineArticle() {
           </Section>
 
           <Section id="takeaways" title="Practical takeaways">
+            <p>For species-specific guidance, see the <Link href="/species/ball-python" className={sourceClass}>Ball Python Care Guide</Link>.</p>
             <ul className="list-disc space-y-3 pl-6"><li>Use a dedicated quarantine area, ideally a separate room, with dedicated tools and supplies.</li><li>Plan for at least 60 days in most cases; 90 days is a commonly used conservative standard, with longer periods possible when risk warrants.</li><li>Maintain correct species-specific husbandry while keeping the setup easy to observe and clean.</li><li>Log appetite, weight, stool, shedding, breathing, and behavior.</li><li>Arrange an examination with a reptile-experienced veterinarian and follow individualized testing recommendations.</li><li>Do not rush release from quarantine when illness or abnormal findings occur.</li></ul>
           </Section>
         </div>
