@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { ballPythonMetadata } from "../metadata";
 import ChapterLayout from "@/app/components/ChapterLayout";
 
 import ChapterContent from "./ChapterContent";
 
-export const metadata: Metadata = {
-  title: "Ball Python Guide: Introduction",
-  description: "Start the ScalesWiki Ball Python guide with evidence-informed husbandry principles and the realities of long-term reptile care.",
-  alternates: { canonical: "/guides/ball-python/introduction" },
-};
+export const metadata = ballPythonMetadata(
+  "Ball Python Care for Beginners",
+  "Start learning what ball pythons need, from basic husbandry to the time, planning, and long-term commitment of keeping a pet snake.",
+  "introduction",
+);
 
 export default function IntroductionPage() {
   return (
@@ -16,6 +16,10 @@ export default function IntroductionPage() {
       title="Introduction"
       readingTime="6 minutes"
       guideHref="/guides/ball-python"
+      relatedChapters={[
+        { href: "/guides/ball-python/is-a-ball-python-right-for-you", title: "Is a ball python right for you?" },
+        { href: "/guides/ball-python/preparing-before-you-buy", title: "Before-you-buy setup checklist" },
+      ]}
       previousHref="/guides/ball-python"
       nextHref="/guides/ball-python/natural-history"
     >

@@ -7,6 +7,7 @@ interface ChapterLayoutProps {
   title: string;
   readingTime: string;
   guideHref: string;
+  relatedChapters?: { href: string; title: string }[];
   nextHref?: string;
   previousHref?: string;
   children: ReactNode;
@@ -17,6 +18,7 @@ export default function ChapterLayout({
   title,
   readingTime,
   guideHref,
+  relatedChapters,
   nextHref,
   previousHref,
   children,
@@ -27,7 +29,7 @@ export default function ChapterLayout({
         <div className="mb-6 text-sm text-gray-400">
           <Link href="/">Home</Link>
           {" / "}
-          <Link href={guideHref}>Ball Python Guide</Link>
+          <Link href={guideHref}>Ball Python Chapter Library</Link>
           {" / "}
           {title}
         </div>
@@ -69,6 +71,24 @@ export default function ChapterLayout({
             <div />
           )}
         </div>
+        <p className="mt-10 text-sm">
+          <Link href="/species/ball-python" className="font-semibold text-green-300 underline underline-offset-4 hover:text-white">
+            Read the Ball Python Care Guide
+          </Link>
+        </p>
+
+        {relatedChapters && (
+          <nav aria-label="Related guide chapters" className="mt-10 rounded-2xl border border-white/10 p-6">
+            <h2 className="text-xl font-semibold">Related chapters</h2>
+            <ul className="mt-4 space-y-2">
+              {relatedChapters.map(({ href, title }) => (
+                <li key={href}>
+                  <Link href={href} className="text-[#75E8A4] underline hover:text-white">{title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <GuideOffer source="chapter" />
       </section>
     </main>
