@@ -50,10 +50,10 @@ const resources = [
     cta: "Enter Academy →",
   },
   {
-    title: "Free Quick-Start PDF",
-    description: "Download the practical beginner guide for pre-arrival setup and first-care essentials at no cost.",
-    href: "/api/download-free-guide",
-    cta: "Download free PDF →",
+    title: "Printable Ball Python 101 Guide",
+    description: "Get the complete printable care reference, with a setup checklist and keeper worksheets.",
+    href: "/species/ball-python#guide-downloads",
+    cta: "Buy the printable guide →",
   },
 ];
 
@@ -64,15 +64,15 @@ export default function BallPythonGuidePage() {
         <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#2ECC71]">Ball Python Resource Center</p>
         <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Ball Python Care Guide</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-[#B4B9B6]">
-          Start with the published chapters below, then use the complete care reference, Academy course, setup checklist, and downloadable guides to go deeper.
+          Start with the free Quick-Start PDF for a practical pre-arrival checklist. Explore the chapters, Academy course, and complete care guide when you’re ready.
         </p>
 
-        <Link
-          href="/species/ball-python#guide-downloads"
+        <a
+          href="/api/download-free-guide"
           className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-green-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
         >
-          Buy the printable guide
-        </Link>
+          Download the free Quick-Start PDF
+        </a>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {resources.map((resource) => (
