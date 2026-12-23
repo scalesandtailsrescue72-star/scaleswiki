@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function BallPythonPage() {
   return (
-    <main className="min-h-screen bg-[#08120D] text-white">
+    <main className="min-h-screen bg-[#08120D] text-white [overflow-wrap:anywhere] max-sm:[&>section[id]]:py-10 max-sm:[&>section[id]_h2]:text-3xl">
       <Hero />
       <PublicationCover />
       <PublicationHeader />
@@ -84,26 +84,28 @@ export default function BallPythonPage() {
       </section>
 
       <QuickFacts />
-      <GuideContents
-        title="Ball Python Guide"
-        sections={[
-          { id: "introduction", title: "Introduction" },
-          { id: "natural-history", title: "Natural History" },
-          { id: "is-it-right-for-you", title: "Is It Right For You?" },
-          { id: "enclosure", title: "Enclosure" },
-          { id: "heating", title: "Heating" },
-          { id: "humidity", title: "Humidity" },
-          { id: "lighting", title: "Lighting" },
-          { id: "substrate", title: "Substrate" },
-          { id: "water", title: "Water" },
-          { id: "feeding", title: "Feeding" },
-          { id: "handling", title: "Handling" },
-          { id: "health", title: "Health" },
-          { id: "common-mistakes", title: "Common Mistakes" },
-          { id: "faq", title: "FAQ" },
-          { id: "references", title: "References" },
-        ]}
-      />
+      <div id="care-topics" className="scroll-mt-24 px-4 sm:px-0">
+        <GuideContents
+          title="Ball Python Guide"
+          sections={[
+            { id: "introduction", title: "Introduction" },
+            { id: "natural-history", title: "Natural History" },
+            { id: "is-it-right-for-you", title: "Is It Right For You?" },
+            { id: "enclosure", title: "Enclosure" },
+            { id: "heating", title: "Heating" },
+            { id: "humidity", title: "Humidity" },
+            { id: "lighting", title: "Lighting" },
+            { id: "substrate", title: "Substrate" },
+            { id: "water", title: "Water" },
+            { id: "feeding", title: "Feeding" },
+            { id: "handling", title: "Handling" },
+            { id: "health", title: "Health" },
+            { id: "common-mistakes", title: "Common Mistakes" },
+            { id: "faq", title: "FAQ" },
+            { id: "references", title: "References" },
+          ]}
+        />
+      </div>
       <Introduction />
       <NaturalHistory />
       <IsItRightForYou />

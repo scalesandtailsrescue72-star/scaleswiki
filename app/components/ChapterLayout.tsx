@@ -23,8 +23,8 @@ export default function ChapterLayout({
 }: ChapterLayoutProps) {
   return (
     <main className="min-h-screen bg-[#08120D] text-[#F5F5F5]">
-      <section className="mx-auto max-w-5xl px-6 py-16 lg:px-8">
-        <div className="mb-6 text-sm text-gray-400">
+      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-4 text-sm sm:mb-6 text-gray-400">
           <Link href="/">Home</Link>
           {" / "}
           <Link href={guideHref}>Ball Python Guide</Link>
@@ -36,17 +36,17 @@ export default function ChapterLayout({
           {chapter}
         </p>
 
-        <h1 className="mt-3 text-5xl font-bold">{title}</h1>
+        <h1 className="mt-2 text-3xl font-bold sm:mt-3 sm:text-5xl">{title}</h1>
 
         <p className="mt-3 text-gray-400">
-          📖 Estimated Reading Time: {readingTime}
+          {readingTime} to read
         </p>
 
-        <article className="mt-12 rounded-3xl border border-white/10 bg-[#122018] p-10 leading-8">
+        <article className="mt-6 rounded-2xl border border-white/10 bg-[#122018] p-4 leading-8 [overflow-wrap:anywhere] sm:mt-12 sm:rounded-3xl sm:p-10">
           {children}
         </article>
 
-        <div className="mt-14 flex flex-wrap justify-between">
+        <div className="mt-8 flex flex-wrap justify-between gap-2 sm:mt-14">
           {previousHref ? (
             <Link
               href={previousHref}

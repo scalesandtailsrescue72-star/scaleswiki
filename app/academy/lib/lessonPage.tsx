@@ -48,7 +48,7 @@ export function LessonPage({
 
   return (
 
-    <main className="min-h-screen bg-[#08120D] px-4 py-12 sm:px-6 text-white">
+    <main className="min-h-screen bg-[#08120D] px-4 py-7 sm:px-6 sm:py-12 text-white">
 
       <div className="mx-auto max-w-5xl">
 
@@ -58,7 +58,7 @@ export function LessonPage({
         </p>
 
 
-        <div className="mt-2 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:gap-6 sm:items-start sm:justify-between">
 
 
           <div>
@@ -96,6 +96,13 @@ export function LessonPage({
         </div>
 
 
+
+        {chapterReading && (
+          <nav aria-label="Lesson shortcuts" className="mt-3 flex flex-wrap gap-x-4 text-sm font-semibold text-green-300">
+            <a href="#chapter-reading" className="inline-flex min-h-11 items-center underline underline-offset-4">Read the lesson</a>
+            <a href="#knowledge-check" className="inline-flex min-h-11 items-center underline underline-offset-4">Jump to knowledge check</a>
+          </nav>
+        )}
 
         {currentLesson.plate?.src && (
 
@@ -148,19 +155,14 @@ export function LessonPage({
 
 
         {chapterReading ? (
-          <>
-            <a href="#knowledge-check" className="mt-6 inline-block text-green-300 underline">
-              Jump to knowledge check
-            </a>
-            <article
-              id="chapter-reading"
-              tabIndex={-1}
-              aria-label={currentLesson.title + " chapter reading"}
-              className="mt-6 scroll-mt-24 rounded-2xl border border-white/10 bg-[#122018] p-4 leading-8 [overflow-wrap:anywhere] sm:p-8"
-            >
-              {chapterReading}
-            </article>
-          </>
+          <article
+            id="chapter-reading"
+            tabIndex={-1}
+            aria-label={currentLesson.title + " chapter reading"}
+            className="mt-6 scroll-mt-24 rounded-2xl border border-white/10 bg-[#122018] p-4 leading-8 [overflow-wrap:anywhere] sm:p-8"
+          >
+            {chapterReading}
+          </article>
         ) : (
           <section className="mt-12">
             <MarkdownLesson content={lessonContent} />

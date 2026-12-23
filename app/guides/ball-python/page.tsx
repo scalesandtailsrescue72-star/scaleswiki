@@ -60,10 +60,10 @@ const resources = [
 export default function BallPythonGuidePage() {
   return (
     <main className="min-h-screen bg-[#08120D] text-[#F5F5F5]">
-      <section className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
         <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#2ECC71]">Ball Python Resource Center</p>
-        <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Ball Python Care Guide</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-[#B4B9B6]">
+        <h1 className="mt-3 text-3xl font-semibold sm:text-5xl">Ball Python Care Guide</h1>
+        <p className="mt-3 max-w-3xl text-base leading-7 sm:mt-4 sm:text-lg sm:leading-8 text-[#B4B9B6]">
           Start with the free Quick-Start PDF for a practical pre-arrival checklist. Explore the chapters, Academy course, and complete care guide when you’re ready.
         </p>
 
@@ -74,39 +74,42 @@ export default function BallPythonGuidePage() {
           Download the free Quick-Start PDF
         </a>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <nav aria-label="Ball python quick links" className="mt-2 flex flex-wrap gap-x-4 text-sm font-semibold text-green-300">
+          <a href="#chapters" className="inline-flex min-h-11 items-center underline underline-offset-4">Browse chapters</a>
+          <Link href="/academy/ball-python" className="inline-flex min-h-11 items-center underline underline-offset-4">Open the Academy</Link>
+        </nav>
+
+        <div className="mt-4 grid gap-2 sm:mt-8 sm:gap-5 md:grid-cols-2">
           {resources.map((resource) => (
             <Link
               key={resource.title}
               href={resource.href}
-              className="rounded-2xl border border-[#2ECC71]/25 bg-[#10351E]/70 p-6 transition hover:border-[#2ECC71]/60 hover:bg-[#123D23] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC71]"
+              className="rounded-2xl border border-[#2ECC71]/25 bg-[#10351E]/70 px-4 py-3 transition sm:p-6 hover:border-[#2ECC71]/60 hover:bg-[#123D23] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC71]"
             >
-              <h2 className="text-xl font-semibold text-white">{resource.title}</h2>
-              <p className="mt-3 text-sm leading-6 text-gray-300">{resource.description}</p>
-              <p className="mt-5 text-sm font-semibold text-[#75E8A4]">{resource.cta}</p>
+              <h2 className="text-base font-semibold text-white sm:text-xl">{resource.title}</h2>
+              <p className="mt-3 hidden text-sm leading-6 text-gray-300 sm:block">{resource.description}</p>
+              <p className="mt-1 text-sm font-semibold text-[#75E8A4] sm:mt-5">{resource.cta}</p>
             </Link>
           ))}
         </div>
 
-        <section className="mt-14">
+        <section id="chapters" className="mt-8 scroll-mt-24 sm:mt-14">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#2ECC71]">Published chapters</p>
-              <h2 className="mt-2 text-3xl font-semibold">Read chapter by chapter</h2>
+              <h2 className="text-2xl font-semibold sm:text-3xl">Read chapter by chapter</h2>
             </div>
             <Link href="/species/ball-python" className="text-sm font-semibold text-[#75E8A4] hover:text-white">Prefer the full reference? Open it here →</Link>
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-2 sm:mt-8 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
             {chapters.map((chapter) => (
               <Link
                 key={chapter.title}
                 href={chapter.href}
-                className="rounded-2xl border border-white/10 bg-[#122018] p-6 transition hover:border-[#2ECC71]/40 hover:bg-[#16281E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC71]"
+                className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#122018] px-4 py-3 transition sm:block sm:rounded-2xl sm:p-6 hover:border-[#2ECC71]/40 hover:bg-[#16281E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC71]"
               >
-                <span className="rounded-full bg-[#2ECC71]/20 px-3 py-1 text-xs font-semibold text-[#75E8A4]">Published</span>
-                <h3 className="mt-4 text-xl font-semibold text-white">{chapter.title}</h3>
-                <p className="mt-4 text-sm font-semibold text-gray-300">Read chapter →</p>
+                <h3 className="font-semibold text-white sm:text-xl">{chapter.title}</h3>
+                <span aria-hidden="true" className="shrink-0 text-sm font-semibold text-green-300 sm:mt-3 sm:block">→</span>
               </Link>
             ))}
           </div>

@@ -69,29 +69,29 @@ export function Water() {
       </div>
 
       <div className="mt-16 overflow-hidden rounded-3xl border border-white/10">
-        <table className="w-full">
+        <table className="w-full table-fixed text-sm [overflow-wrap:anywhere] sm:table-auto sm:text-base">
           <thead className="bg-[#16231c] text-left text-white">
             <tr>
-              <th className="p-4">Situation</th>
-              <th className="p-4">Likely Explanation</th>
-              <th className="p-4">Recommended Action</th>
+              <th className="p-2 sm:p-4">Situation</th>
+              <th className="p-2 sm:p-4">Likely Explanation</th>
+              <th className="p-2 sm:p-4">Recommended Action</th>
             </tr>
           </thead>
           <tbody className="bg-[#101B15] text-gray-300">
             <tr>
-              <td className="p-4">Dirty water every day</td>
-              <td className="p-4">Substrate or waste contamination</td>
-              <td className="p-4">Clean bowl and review placement.</td>
+              <td className="p-2 sm:p-4">Dirty water every day</td>
+              <td className="p-2 sm:p-4">Substrate or waste contamination</td>
+              <td className="p-2 sm:p-4">Clean bowl and review placement.</td>
             </tr>
             <tr>
-              <td className="p-4">Frequent soaking</td>
-              <td className="p-4">Shedding or husbandry issue</td>
-              <td className="p-4">Review humidity, temperature, and inspect for mites.</td>
+              <td className="p-2 sm:p-4">Frequent soaking</td>
+              <td className="p-2 sm:p-4">Shedding or husbandry issue</td>
+              <td className="p-2 sm:p-4">Review humidity, temperature, and inspect for mites.</td>
             </tr>
             <tr>
-              <td className="p-4">Rarely seen drinking</td>
-              <td className="p-4">Often normal behavior</td>
-              <td className="p-4">Monitor hydration rather than observation alone.</td>
+              <td className="p-2 sm:p-4">Rarely seen drinking</td>
+              <td className="p-2 sm:p-4">Often normal behavior</td>
+              <td className="p-2 sm:p-4">Monitor hydration rather than observation alone.</td>
             </tr>
           </tbody>
         </table>
