@@ -1,150 +1,36 @@
-import KeeperInsight from "@/app/components/callouts/KeeperInsight";
-import VetPerspective from "@/app/components/callouts/VetPerspective";
-import CommonMistake from "@/app/components/callouts/CommonMistake";
-import WhyThisMatters from "@/app/components/callouts/WhyThisMatters";
-import SpeciesProfile from "@/app/components/callouts/SpeciesProfile";
+import Link from "next/link";
 
 export default function ChapterContent() {
   return (
     <>
-      <p className="text-lg text-gray-300">
-        Understanding the natural history of the ball python provides the
-        foundation for successful captive care. Every aspect of modern
-        husbandry—from enclosure design and heating to humidity and feeding—is
-        rooted in the environments where this species evolved.
+      <p className="text-sm text-gray-400">
+        Educational content. Veterinary review is pending. <Link className="underline" href="/veterinary-review">Review process</Link>.
       </p>
 
-      <SpeciesProfile
-  commonName="Ball Python"
-  scientificName="Python regius"
-  family="Pythonidae"
-  nativeRange="West & Central Africa"
-  averageLength="3–5 feet (0.9–1.5 m)"
-  lifespan="20–30+ years"
-  iucn="Least Concern"
-/>
+      <p className="mt-4 text-lg leading-8 text-gray-300">
+        If your ball python spends the afternoon under cover and comes out around dusk, that fits its usual activity pattern. You may see more of its behavior by watching quietly in the evening.
+      </p>
 
-      <KeeperInsight>
-        Successful husbandry begins with understanding where a species evolved.
-        Ball pythons evolved in warm environments with abundant secure hiding
-        places. Every major husbandry recommendation in this guide is rooted in
-        that natural history.
-      </KeeperInsight>
+      <h2 className="mt-8 text-2xl font-bold">Where ball pythons live and hunt</h2>
+      <p className="mt-3 text-gray-300">
+        Ball pythons are native to West and Central Africa. They use sheltered places such as burrows and termite mounds. They can climb, and they typically hunt by waiting for prey to come close enough to strike.
+      </p>
+      <p className="mt-3 text-sm text-gray-400">
+        <a className="text-green-300 underline" href="https://www.animaldiversity.org/accounts/Python_regius/">Animal Diversity Web species account</a>
+        {" · "}<a className="text-green-300 underline" href="https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython">RSPCA royal python care guide</a>
+      </p>
 
-      <section className="mt-16">
-        <h2 className="text-3xl font-bold">Native Range</h2>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Ball pythons occur throughout portions of West and Central Africa,
-          occupying savannas, open woodlands, agricultural landscapes and forest
-          edges.
-        </p>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Their habitats all share one important feature—secure refuges where
-          the snake can avoid predators and regulate temperature and humidity.
-        </p>
-      </section>
-
-      <section className="mt-16">
-        <h2 className="text-3xl font-bold">Habitat & Climate</h2>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Ball pythons experience warm temperatures year-round with distinct wet
-          and dry seasons. They spend much of the day inside burrows, termite
-          mounds and dense vegetation where environmental conditions remain more
-          stable.
-        </p>
-      </section>
-
-      <WhyThisMatters>
-        Understanding the species' natural environment explains why captive
-        enclosures require thermal gradients, secure hides and appropriate
-        humidity rather than one uniform environment.
-      </WhyThisMatters>
-
-      <section className="mt-16">
-        <h2 className="text-3xl font-bold">Daily Activity & Behavior</h2>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Ball pythons are primarily crepuscular and nocturnal ambush predators.
-          Healthy individuals often remain hidden during the day and become more
-          active after dusk.
-        </p>
-      </section>
-
-      <section className="mt-16">
-        <h2 className="text-3xl font-bold">Diet in the Wild</h2>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Wild ball pythons primarily consume small mammals. They rely on
-          patience, camouflage and ambush hunting rather than actively pursuing
-          prey.
-        </p>
-      </section>
-
-      <VetPerspective>
-        Feeding schedules should be based on age, body condition and individual
-        health rather than rigid calendar schedules.
-      </VetPerspective>
-
-      <section className="mt-16">
-        <h2 className="text-3xl font-bold">Predators & Defense</h2>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Ball pythons avoid confrontation whenever possible. Their famous
-          defensive posture—curling into a tight ball—helps protect the head
-          from predators.
-        </p>
-      </section>
-
-      <CommonMistake>
-        Hiding during the day is normal behavior and should not automatically be
-        interpreted as illness or an unfriendly temperament.
-      </CommonMistake>
-
-      <section className="mt-16">
-        <h2 className="text-3xl font-bold">Reproduction</h2>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Females lay eggs inside protected shelters and remain coiled around
-          them during incubation until the hatchlings emerge.
-        </p>
-      </section>
-
-      <section className="mt-16">
-        <h2 className="text-3xl font-bold">Conservation</h2>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Ball pythons are currently listed as Least Concern, although habitat
-          loss and collection pressure affect some local populations.
-        </p>
-      </section>
-
-      <section className="mt-16 rounded-2xl border border-[#2ECC71] bg-[#10351E] p-8">
-        <h2 className="text-3xl font-bold text-[#2ECC71]">
-          Natural History → Husbandry Connections
-        </h2>
-
-        <ul className="mt-8 space-y-4 text-gray-300">
-          <li>• Wild snakes hide → Provide multiple secure hides.</li>
-          <li>• Wild snakes thermoregulate → Provide a thermal gradient.</li>
-          <li>• Wild snakes experience seasonal humidity → Maintain proper humidity.</li>
-          <li>• Wild snakes are ambush predators → Feed appropriate prey at appropriate intervals.</li>
-        </ul>
-      </section>
-
-      <section className="mt-16 rounded-2xl border border-white/10 bg-[#122018] p-8">
-        <h2 className="text-3xl font-bold">Chapter Summary</h2>
-
-        <ul className="mt-8 space-y-3 text-gray-300">
-          <li>✓ Native to West & Central Africa.</li>
-          <li>✓ Warm, humid microhabitats influence captive care.</li>
-          <li>✓ Primarily crepuscular and nocturnal.</li>
-          <li>✓ Ambush predator.</li>
-          <li>✓ Natural history should guide husbandry decisions.</li>
-        </ul>
-      </section>
+      <h2 className="mt-8 text-2xl font-bold">Give the snake cover at both ends</h2>
+      <p className="mt-3 text-gray-300">
+        Offer a snug hide at the warm end and another at the cool end. With both in place, the snake can change temperatures while staying hidden. Sturdy branches and cover give it more ways to use the enclosure.
+      </p>
+      <p className="mt-3 text-gray-300">
+        In a published comparison of housing systems, ball pythons showed a wider range of behaviors in furnished terrariums. Use that finding to think about what your snake can do in its enclosure.
+      </p>
+      <p className="mt-3 text-sm text-gray-400">
+        <a className="text-green-300 underline" href="https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Royal-python-care-and-advice-Dec-2022-jh.pdf#page=1">Royal Veterinary College care sheet</a>
+        {" · "}<a className="text-green-300 underline" href="https://pubmed.ncbi.nlm.nih.gov/34043634/">Hollandt and colleagues’ ball python housing study</a>
+      </p>
     </>
   );
 }

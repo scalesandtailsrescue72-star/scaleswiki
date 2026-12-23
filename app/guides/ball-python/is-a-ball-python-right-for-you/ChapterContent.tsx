@@ -1,70 +1,36 @@
-import DecisionChecklist from "@/app/components/callouts/DecisionChecklist";
-import KeeperInsight from "@/app/components/callouts/KeeperInsight";
+import Link from "next/link";
 
 export default function ChapterContent() {
   return (
     <>
-      <p className="text-lg text-gray-300">
-        Choosing a ball python should never be an impulse decision. These snakes
-        are remarkable animals, but they require a long-term commitment of
-        time, money, and responsible care. This chapter will help you honestly
-        evaluate whether a ball python is the right pet for your lifestyle and
-        expectations.
+      <p className="text-sm text-gray-400">
+        Educational content. Veterinary review is pending. <Link className="underline" href="/veterinary-review">Review process</Link>.
       </p>
 
-      <section className="mt-16">
-        <h2 className="text-3xl font-bold">
-          Why This Chapter Matters
-        </h2>
+      <p className="mt-4 text-lg leading-8 text-gray-300">
+        Think about where the adult enclosure will go, who can care for the snake when you’re away, and what you’ll do if it needs a vet after hours. Those answers will tell you more about whether a ball python fits your life than the purchase price will.
+      </p>
 
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          The goal of this guide is not to convince you to own a ball python.
-          Instead, it is to provide the information you need to make a thoughtful,
-          informed decision. Sometimes the most responsible choice is deciding
-          to wait until your circumstances are better suited for caring for one.
-        </p>
-      </section><section className="mt-16">
-  <h2 className="text-3xl font-bold">
-    A Long-Term Commitment
-  </h2>
+      <h2 className="mt-8 text-2xl font-bold">Make room for decades of care</h2>
+      <p className="mt-3 text-gray-300">
+        Plan for 20–30 years of care and potentially longer. Measure the space for the adult enclosure now. If you expect to move, consider whether your next place will allow a snake and have room for its setup.
+      </p>
+      <p className="mt-3 text-sm text-gray-400">
+        <a className="text-green-300 underline" href="https://www.animaldiversity.org/accounts/Python_regius/">Animal Diversity Web species account</a>
+        {" · "}<a className="text-green-300 underline" href="https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Royal-python-care-and-advice-Dec-2022-jh.pdf#page=1">Royal Veterinary College care sheet</a>
+      </p>
 
-  <p className="mt-6 text-lg leading-8 text-gray-300">
-    Ball pythons are among the longest-lived reptiles commonly kept in
-    captivity. With proper husbandry and veterinary care, many individuals
-    live for 20 to 30 years, and some exceed that. Bringing home a ball
-    python is a commitment that can span decades.
-  </p>
-
-  <p className="mt-6 text-lg leading-8 text-gray-300">
-    Think about how much your own life may change during that time. You may
-    move to a new home, attend college, change careers, start a family, or
-    relocate to another state. A responsible keeper plans for those changes
-    before acquiring an animal, not after.
-  </p>
-
-  <p className="mt-6 text-lg leading-8 text-gray-300">
-    Ask yourself whether you can continue providing proper housing, heating,
-    nutrition, and veterinary care regardless of where life takes you. If
-    the answer is uncertain, waiting until your circumstances are more stable
-    may be the most responsible decision.
-  </p>
-</section>
-
-<KeeperInsight>
-  A ball python may be with you longer than your first car, your first home,
-  or even your first career. Choosing to own one means planning for decades
-  of responsible care, not just the excitement of bringing home a new pet.
-</KeeperInsight>
-<DecisionChecklist>
-  <ul className="space-y-4">
-    <li>☐ I understand a ball python may live 20–30+ years.</li>
-    <li>☐ I have space for an adult enclosure.</li>
-    <li>☐ I am comfortable feeding frozen-thawed rodents.</li>
-    <li>☐ I have identified a qualified reptile veterinarian.</li>
-    <li>☐ I can afford routine and emergency veterinary care.</li>
-    <li>☐ I am prepared to care for this animal throughout major life changes.</li>
-  </ul>
-</DecisionChecklist>
+      <h2 className="mt-8 text-2xl font-bold">Budget for the recurring costs</h2>
+      <p className="mt-3 text-gray-300">
+        Include frozen rodents, bedding, equipment replacement, electricity, routine exams and emergency veterinary care. Think through where you’ll store frozen prey and who will feed the snake if you travel.
+      </p>
+      <p className="mt-3 text-gray-300">
+        If the space, food, or emergency care is hard to arrange right now, give yourself time to work it out before committing.
+      </p>
+      <p className="mt-3 text-sm text-gray-400">
+        <a className="text-green-300 underline" href="https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython">RSPCA royal python care guide</a>
+        {" · "}<a className="text-green-300 underline" href="https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Royal-python-care-and-advice-Dec-2022-jh.pdf#page=1">Royal Veterinary College care sheet</a>
+      </p>
     </>
   );
 }
