@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EnclosureLayoutDiagram from "./EnclosureLayoutDiagram";
 
 export default function ChapterContent({ showGuideNavigation = false }: { showGuideNavigation?: boolean }) {
   return (
@@ -47,18 +48,23 @@ export default function ChapterContent({ showGuideNavigation = false }: { showGu
 <h2 className="mt-10 text-3xl font-bold">Interior Layout</h2>
 <p className="mt-4 text-lg leading-8 text-gray-300">A well-designed enclosure should include:</p>
 <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-300">
-<li>Warm hide</li>
-<li>Cool hide</li>
-<li>Water bowl</li>
-<li>Appropriate substrate</li>
-<li>Climbing opportunities</li>
-<li>Decorative cover such as cork bark, branches, or plants</li>
+<li>Put a snug hide at each end so the snake can choose a temperature while staying sheltered.</li>
+<li>Place a stable bowl of fresh water where you can reach it for cleaning.</li>
+<li>Anchor branches and add cover such as cork bark or plants. Keep a clear route between the hides.</li>
+<li>Choose bedding for the setup using the examples below.</li>
 </ul>
-<p className="mt-4 text-lg leading-8 text-gray-300">Providing visual barriers allows the snake to move confidently without feeling constantly exposed.</p>
+<EnclosureLayoutDiagram />
+<p className="mt-4 text-sm text-gray-400">See the <a href="https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Royal-python-care-and-advice-Dec-2022-jh.pdf" className="text-green-300 underline">Royal Veterinary College, Royal Python Care</a> and <a href="https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython" className="text-green-300 underline">RSPCA’s royal python guidance</a> for the layout and furnishings.</p>
+<h3 className="mt-8 text-2xl font-semibold">Choose bedding for the setup</h3>
+<ul className="mt-4 list-disc space-y-3 pl-6 text-gray-300">
+<li><strong>For a long-term enclosure,</strong> consider reptile-grade cypress mulch or an organic soil substrate made for reptiles. Check humidity with a hygrometer and inspect the bedding regularly for damp patches and mold.</li>
+<li><strong>For short-term quarantine,</strong> use plain paper towels so you can see waste and replace soiled bedding easily.</li>
+</ul>
+<p className="mt-4 text-sm text-gray-400">See the <a href="https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Royal-python-care-and-advice-Dec-2022-jh.pdf" className="text-green-300 underline">Royal Veterinary College housing guidance</a> and <a href="https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython" className="text-green-300 underline">RSPCA substrate guidance</a> for bedding options. For cleaning and upkeep, read <Link href="/guides/ball-python/substrate-maintenance" className="text-green-300 underline">Substrate &amp; Enclosure Maintenance</Link>.</p>
 <h2 className="mt-10 text-3xl font-bold">Thermal Gradient</h2>
 <p className="mt-4 text-lg leading-8 text-gray-300">One side of the enclosure should provide a warm area while the opposite side remains cooler.</p>
 <p className="mt-4 text-lg leading-8 text-gray-300">This thermal gradient allows the Ball Python to regulate its own body temperature naturally.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">Heating equipment and temperature management will be covered in the next lesson.</p>
+<p className="mt-4 text-lg leading-8 text-gray-300">Connect the heater to a thermostat and check temperatures at both ends with independent thermometers. Use a hygrometer to check humidity. See the <a href="https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Royal-python-care-and-advice-Dec-2022-jh.pdf" className="text-green-300 underline">Royal Veterinary College’s temperature and humidity guidance</a> and the ScalesWiki chapter on <Link href="/guides/ball-python/heating-temperature" className="text-green-300 underline">Heating &amp; Temperature</Link>.</p>
 <h2 className="mt-10 text-3xl font-bold">Ventilation</h2>
 <p className="mt-4 text-lg leading-8 text-gray-300">Fresh air is essential.</p>
 <p className="mt-4 text-lg leading-8 text-gray-300">Too little ventilation can contribute to stale air, while excessive ventilation can make maintaining humidity difficult.</p>
@@ -96,12 +102,6 @@ export default function ChapterContent({ showGuideNavigation = false }: { showGu
 <li>Maintain good ventilation while supporting humidity.</li>
 <li>Inspect and maintain the enclosure regularly.</li>
 </ul>
-<h2 className="mt-10 text-3xl font-bold">Knowledge Check</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">You now understand how proper enclosure design supports the health, comfort, and natural behaviors of a Ball Python.</p>
-{showGuideNavigation && (<p className="mt-4 text-gray-300">For structured knowledge checks, explore the <Link className="text-green-300 underline" href="/academy/ball-python">Ball Python Academy</Link>.</p>)}
-<p className="mt-4 text-lg leading-8 text-gray-300">Remember:</p>
-<blockquote className="mt-6 border-l-4 border-green-500 pl-4"><strong>A thoughtfully designed enclosure is one of the greatest investments you can make in your Ball Python's long-term health.</strong></blockquote>
-
 {showGuideNavigation && (<section className="mt-12 rounded-xl border border-green-500/30 p-6"><h2 className="text-2xl font-bold">Continue learning</h2><div className="mt-4 flex flex-wrap gap-4"><Link className="text-green-300 underline" href="/species/ball-python">Complete care reference</Link><Link className="text-green-300 underline" href="/api/download-free-guide">Free Quick-Start PDF</Link><Link className="text-green-300 underline" href="/academy/ball-python">Ball Python Academy</Link></div></section>)}
     </>
   );

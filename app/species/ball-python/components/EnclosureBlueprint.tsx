@@ -1,4 +1,4 @@
-import Image from "next/image";
+import EnclosureLayoutDiagram from "@/app/guides/ball-python/enclosure-design/EnclosureLayoutDiagram";
 import { Callout } from "@/app/components/ui/Callout";
 
 export function EnclosureBlueprint() {
@@ -25,25 +25,7 @@ export function EnclosureBlueprint() {
         </p>
       </div>
 
-      <div className="mt-16 overflow-hidden rounded-3xl border border-white/10 bg-[#101B15] p-4 shadow-2xl">
-     <p className="text-red-600 text-2xl font-bold">
-</p>
-      <Image
-  src="/illustrations/ball-python-enclosure-blueprint-v1.jpg"
-  alt="Technical illustration of a recommended Ball Python enclosure showing heating, lighting, environmental gradients, hides, enrichment, ventilation, and husbandry parameters."
-  width={1600}
-  height={1200}
-  priority
-  className="h-auto w-full rounded-2xl"
-/>
-
-        <p className="mt-6 text-center text-sm italic text-gray-400">
-          <strong>Figure 1.</strong> <strong>ScalesWiki Technical Plate 01.</strong>{" "}
-          Recommended enclosure layout for an adult <em>Ball Python (Python regius)</em>.
-          Environmental parameters should always be verified using calibrated
-          digital instruments.
-        </p>
-      </div>
+      <EnclosureLayoutDiagram />
 
       <div className="mt-12 space-y-6">
         <Callout
