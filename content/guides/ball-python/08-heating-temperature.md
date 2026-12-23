@@ -23,10 +23,10 @@ Without appropriate heating, even a healthy Ball Python may struggle to thrive.
 
 A Ball Python enclosure should never be one uniform temperature.
 
-Instead, provide two distinct areas:
+Use these daytime targets from the [RSPCA royal python care guide](https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython). Check both areas at snake level.
 
-- **Warm Side:** approximately **88–92°F (31–33°C)**
-- **Cool Side:** approximately **76–80°F (24–27°C)**
+- **Basking area:** **86–90°F (30–32°C)**
+- **Cool end:** **75–79°F (24–26°C)**
 
 This allows the snake to move freely between temperatures as needed.
 

@@ -22,31 +22,30 @@ export function Heating() {
       <div className="mt-16 grid gap-8 md:grid-cols-2">
 
         <div className="rounded-3xl border border-white/10 bg-[#101B15] p-8">
-          <h3 className="text-2xl font-bold text-white">Warm Side</h3>
+          <h3 className="text-2xl font-bold text-white">Basking Area</h3>
 
           <p className="mt-4 text-gray-300">
-            Ambient temperature:
+            Daytime temperature
           </p>
 
           <p className="mt-2 text-3xl font-bold text-green-400">
-            88–92°F (31–33°C)
+            86–90°F (30–32°C)
           </p>
 
           <p className="mt-6 text-gray-300">
-            The warm side provides the temperatures needed for digestion,
-            immune function, and normal metabolism.
+            Check the basking area at snake level with a digital thermometer. Use an infrared thermometer to check surfaces your snake can touch.
           </p>
         </div>
 
         <div className="rounded-3xl border border-white/10 bg-[#101B15] p-8">
-          <h3 className="text-2xl font-bold text-white">Cool Side</h3>
+          <h3 className="text-2xl font-bold text-white">Cool End</h3>
 
           <p className="mt-4 text-gray-300">
-            Ambient temperature:
+            Daytime temperature
           </p>
 
           <p className="mt-2 text-3xl font-bold text-blue-400">
-            76–80°F (24–27°C)
+            75–79°F (24–26°C)
           </p>
 
           <p className="mt-6 text-gray-300">
@@ -56,6 +55,11 @@ export function Heating() {
         </div>
 
       </div>
+
+      <p className="mt-4 text-sm text-gray-400">
+        <a className="text-green-300 underline" href="https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython">RSPCA daytime temperature guidance</a>
+        {" · "}<Link className="text-green-300 underline" href="/guides/ball-python/heating-temperature">Heating &amp; Temperature chapter</Link>
+      </p>
 
       <Callout
         type="tip"
@@ -71,7 +75,7 @@ export function Heating() {
         title="Common Mistake"
       >
         Heat rocks are not recommended. They can develop localized hot spots
-        capable of causing thermal burns even when the enclosure's ambient
+        capable of causing thermal burns even when the air
         temperature appears normal.
       </Callout>
 

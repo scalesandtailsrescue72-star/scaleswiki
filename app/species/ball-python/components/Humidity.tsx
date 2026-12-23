@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SectionHeading } from "@/app/components/ui/SectionHeading";
 import { Callout } from "@/app/components/ui/Callout";
 
@@ -17,24 +18,29 @@ export function Humidity() {
 
       <div className="mt-16 grid gap-8 md:grid-cols-2">
         <div className="rounded-3xl border border-white/10 bg-[#101B15] p-8">
-          <h3 className="text-2xl font-bold text-white">Everyday Humidity</h3>
-          <p className="mt-6 text-5xl font-bold text-green-400">60–70%</p>
-          <p className="mt-6 text-gray-300">Maintain consistent humidity with proper substrate, ventilation, and fresh water.</p>
+          <h3 className="text-2xl font-bold text-white">Usual Humidity at the Cool End</h3>
+          <p className="mt-6 text-5xl font-bold text-green-400">50–60%</p>
+          <p className="mt-6 text-gray-300">Take this reading at snake level. Check the warm end too so you know how conditions vary across the enclosure.</p>
         </div>
 
         <div className="rounded-3xl border border-white/10 bg-[#101B15] p-8">
-          <h3 className="text-2xl font-bold text-white">During Shed</h3>
-          <p className="mt-6 text-5xl font-bold text-blue-400">70–80%</p>
-          <p className="mt-6 text-gray-300">A humid hide or modest humidity increase may support a complete shed without making the enclosure excessively damp.</p>
+          <h3 className="text-2xl font-bold text-white">After Misting</h3>
+          <p className="mt-6 text-5xl font-bold text-blue-400">About 80%</p>
+          <p className="mt-6 text-gray-300">The RSPCA describes this as a brief increase. Let humidity come back down between mistings and check the bedding before adding more water.</p>
         </div>
       </div>
+
+      <p className="mt-4 text-sm text-gray-400">
+        <a className="text-green-300 underline" href="https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython">RSPCA humidity guidance</a>
+        {" · "}<Link className="text-green-300 underline" href="/guides/ball-python/humidity-hydration">Humidity &amp; Hydration chapter</Link>
+      </p>
 
       <Callout type="tip" title="ScalesWiki Tip">
         Place a quality digital hygrometer probe near the level where your Ball Python spends most of its time. Measurements near the enclosure ceiling may not reflect the humidity experienced by the snake.
       </Callout>
 
       <Callout type="warning" title="Common Mistake">
-        Repeated heavy misting often creates humidity spikes instead of stable environmental conditions. Consistency is generally more beneficial than dramatic fluctuations.
+        If the bedding stays wet or starts to mold, check ventilation and replace the affected bedding before misting again.
       </Callout>
 
       <Callout type="science" title="Science Note">
