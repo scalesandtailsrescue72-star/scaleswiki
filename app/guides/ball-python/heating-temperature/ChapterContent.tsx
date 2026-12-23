@@ -1,96 +1,54 @@
 import Link from "next/link";
 
+const rspcaCareGuide = "https://www.rspca.org.uk/adviceandwelfare/pets/other/royalpython";
+const rvcCareSheet =
+  "https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Royal-python-care-and-advice-Dec-2022-jh.pdf#page=1";
+
 export default function ChapterContent({ showGuideNavigation = false }: { showGuideNavigation?: boolean }) {
   return (
     <>
-<p className="text-sm text-gray-400">Educational content — veterinary review not confirmed. <Link className="underline" href="/veterinary-review">Review process</Link>.</p>
-<h2 className="mt-10 text-3xl font-bold">Why Heating Is Critical</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Ball Pythons are <strong>ectothermic</strong>, meaning they rely on their environment—not their own bodies—to regulate body temperature. In the wild, they move between warmer and cooler areas throughout the day to maintain proper body function.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">In captivity, it is our responsibility to provide a safe thermal gradient that allows the snake to choose the temperature it needs.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">Proper temperatures support:</p>
-<ul className="mt-4 list-disc space-y-2 pl-6 text-gray-300">
-<li>Digestion</li>
-<li>Immune function</li>
-<li>Activity levels</li>
-<li>Healthy metabolism</li>
-<li>Normal feeding behavior</li>
-<li>Overall well-being</li>
-</ul>
-<p className="mt-4 text-lg leading-8 text-gray-300">Without appropriate heating, even a healthy Ball Python may struggle to thrive.</p>
-<h2 className="mt-10 text-3xl font-bold">Understanding the Thermal Gradient</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">A Ball Python enclosure should never be one uniform temperature.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">Instead, provide two distinct areas:</p>
-<ul className="mt-4 list-disc space-y-2 pl-6 text-gray-300">
-<li><strong>Warm Side:</strong> approximately <strong>88–92°F (31–33°C)</strong></li>
-<li><strong>Cool Side:</strong> approximately <strong>76–80°F (24–27°C)</strong></li>
-</ul>
-<p className="mt-4 text-lg leading-8 text-gray-300">This allows the snake to move freely between temperatures as needed.</p>
-<h2 className="mt-10 text-3xl font-bold">Why Thermoregulation Matters</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Unlike mammals, Ball Pythons cannot generate enough body heat internally.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">After eating, they often seek warmer temperatures to aid digestion. At other times, they may choose cooler areas to avoid overheating.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">Giving them this choice is one of the foundations of proper husbandry.</p>
-<h2 className="mt-10 text-3xl font-bold">Choosing Heat Sources</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Several heating options are commonly used, including:</p>
-<ul className="mt-4 list-disc space-y-2 pl-6 text-gray-300">
-<li>Radiant Heat Panels (RHPs)</li>
-<li>Ceramic Heat Emitters (CHEs)</li>
-<li>Halogen heat lamps (when appropriate)</li>
-<li>Under-tank heating systems (used cautiously and always with a thermostat)</li>
-</ul>
-<p className="mt-4 text-lg leading-8 text-gray-300">Every enclosure is different, so heating should be selected based on the enclosure's design and ability to maintain stable temperatures.</p>
-<h2 className="mt-10 text-3xl font-bold">The Importance of Thermostats</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Every heat source should be connected to a <strong>quality thermostat</strong>.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">A thermostat helps regulate the heat source and reduces the risk of dangerous overheating.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">Never operate heating equipment without an appropriate thermostat.</p>
-<h2 className="mt-10 text-3xl font-bold">Measuring Temperatures</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Accurate monitoring is just as important as providing heat.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">Recommended tools include:</p>
-<ul className="mt-4 list-disc space-y-2 pl-6 text-gray-300">
-<li>Digital thermometers</li>
-<li>Infrared temperature guns</li>
-<li>Thermostat probes</li>
-</ul>
-<p className="mt-4 text-lg leading-8 text-gray-300">Avoid relying solely on inexpensive stick-on dial gauges, as they may not accurately measure the temperatures your snake is actually experiencing.</p>
-<h2 className="mt-10 text-3xl font-bold">Preventing Burns</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Heat sources should never allow the snake direct access to dangerously hot surfaces.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">To reduce the risk of burns:</p>
-<ul className="mt-4 list-disc space-y-2 pl-6 text-gray-300">
-<li>Protect exposed heating elements.</li>
-<li>Secure all probes properly.</li>
-<li>Test equipment before introducing the snake.</li>
-<li>Regularly inspect all heating devices for proper operation.</li>
-</ul>
-<h2 className="mt-10 text-3xl font-bold">Common Heating Mistakes</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Common mistakes include:</p>
-<ul className="mt-4 list-disc space-y-2 pl-6 text-gray-300">
-<li>No thermostat</li>
-<li>Only measuring air temperature</li>
-<li>No thermal gradient</li>
-<li>Heat sources that are too powerful</li>
-<li>Incorrect probe placement</li>
-<li>Failing to test temperatures before bringing the snake home</li>
-</ul>
-<p className="mt-4 text-lg leading-8 text-gray-300">Small husbandry mistakes can create significant health problems over time.</p>
-<h2 className="mt-10 text-3xl font-bold">🐍 Did You Know?</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Wild Ball Pythons naturally move between warmer and cooler microhabitats throughout the day. Providing a thermal gradient allows captive snakes to display this same natural behavior.</p>
-<h2 className="mt-10 text-3xl font-bold">💡 Keeper Tip</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">Don't guess your temperatures.</p>
-<p className="mt-4 text-lg leading-8 text-gray-300">Measure them regularly with reliable digital equipment and make small adjustments as needed. Stable temperatures are far healthier than constantly changing conditions.</p>
-<h2 className="mt-10 text-3xl font-bold">Key Points</h2>
-<ul className="mt-4 list-disc space-y-2 pl-6 text-gray-300">
-<li>Ball Pythons require external heat.</li>
-<li>Always provide a warm side and a cool side.</li>
-<li>Every heat source should be controlled by a thermostat.</li>
-<li>Monitor temperatures with reliable digital equipment.</li>
-<li>Prevent burns by properly installing and maintaining heating devices.</li>
-</ul>
-<h2 className="mt-10 text-3xl font-bold">Knowledge Check</h2>
-<p className="mt-4 text-lg leading-8 text-gray-300">You now understand why proper heating is one of the most important parts of Ball Python husbandry.</p>
-{showGuideNavigation && (<p className="mt-4 text-gray-300">For structured knowledge checks, explore the <Link className="text-green-300 underline" href="/academy/ball-python">Ball Python Academy</Link>.</p>)}
-<p className="mt-4 text-lg leading-8 text-gray-300">Remember:</p>
-<blockquote className="mt-6 border-l-4 border-green-500 pl-4"><strong>A Ball Python can only regulate its body temperature if you provide the opportunity to do so.</strong></blockquote>
+      <p className="text-sm text-gray-400">
+        Educational content. Veterinary review is pending. <Link className="underline" href="/veterinary-review">Review process</Link>.
+      </p>
+      <p className="mt-4 text-lg leading-8 text-gray-300">
+        Heat one end of the enclosure and put a snug hide at each end. Your ball python can then warm up or cool down without having to give up cover.
+      </p>
 
-{showGuideNavigation && (<section className="mt-12 rounded-xl border border-green-500/30 p-6"><h2 className="text-2xl font-bold">Continue learning</h2><div className="mt-4 flex flex-wrap gap-4"><Link className="text-green-300 underline" href="/species/ball-python">Complete care reference</Link><Link className="text-green-300 underline" href="/api/download-free-guide">Free Quick-Start PDF</Link><Link className="text-green-300 underline" href="/academy/ball-python">Ball Python Academy</Link></div></section>)}
+      <h2 className="mt-8 text-2xl font-bold">Check the warm and cool ends</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-6 text-gray-300">
+        <li><strong>Basking area:</strong> 86–90°F (30–32°C).</li>
+        <li><strong>Cool end:</strong> 75–79°F (24–26°C).</li>
+      </ul>
+      <p className="mt-3 text-gray-300">
+        These are the RSPCA’s daytime targets. It recommends a digital thermometer at each end. Set the thermometers where the snake actually spends time, near its level. Use an infrared temperature gun to check the surface the snake can rest on, such as the top of a basking rock.
+      </p>
+      <p className="mt-3 text-sm text-gray-400">
+        <a className="text-green-300 underline" href={rspcaCareGuide}>RSPCA royal python temperature guidance</a>
+      </p>
+
+      <h2 className="mt-8 text-2xl font-bold">Set up the heater and thermostat</h2>
+      <ol className="mt-3 list-decimal space-y-2 pl-6 text-gray-300">
+        <li>Connect each heater to a compatible thermostat. Secure the thermostat probe where the heater and thermostat instructions specify.</li>
+        <li>Guard any heating element the snake could reach, including by climbing.</li>
+        <li>Run the enclosure while it’s empty. Check both ends during the day and overnight before moving your snake in.</li>
+      </ol>
+      <p className="mt-3 text-gray-300">
+        If the thermostat says 90°F but you haven’t measured the basking rock, point an infrared thermometer at the rock before calling the setup ready. If both ends are equally warm, move the heat source toward one end and check both thermometers again.
+      </p>
+      <p className="mt-3 text-gray-300">
+        Turn lights off at night. Use a thermostatically controlled heater that gives off no light if needed to keep the enclosure from dropping below about 75°F (24°C) overnight.
+      </p>
+      <p className="mt-3 text-sm text-gray-400">
+        <a className="text-green-300 underline" href={rvcCareSheet}>Royal Veterinary College guidance on thermostats, guards, and overnight heat</a>
+      </p>
+
+      {showGuideNavigation && (
+        <p className="mt-6 text-sm text-gray-300">
+          <Link className="text-green-300 underline" href="/species/ball-python">Complete care reference</Link>
+          {" · "}<Link className="text-green-300 underline" href="/api/download-free-guide">Free Quick-Start PDF</Link>
+          {" · "}<Link className="text-green-300 underline" href="/academy/ball-python">Ball Python Academy</Link>
+        </p>
+      )}
     </>
   );
 }
